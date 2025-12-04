@@ -11,18 +11,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.baseproject.ui.viewmodel.VeterinarioViewModel
 import com.example.baseproject.R
-import com.example.baseproject.ui.screens.veterinarios.veterinariosDeEjemplo
-import com.example.baseproject.ui.theme.BaseProjectTheme
 import com.example.baseproject.ui.theme.petSafe
 import java.text.SimpleDateFormat
 import java.util.*
@@ -30,62 +27,38 @@ import java.util.*
 @RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun VeterinarioDetalleScreen(vetId: Int, onBackClick: () -> Unit) {
-    val vet = veterinariosDeEjemplo.find { it.id == vetId }
+fun VeterinarioDetalleScreen(
+    vetId: String,
+    onBackClick: () -> Unit,
+    viewModel: VeterinarioViewModel = viewModel()
+) {
+    // Buscamos al veterinario específico en la lista cargada
+    val listaVeterinarios by viewModel.veterinarios.collectAsState()
+    val vet = listaVeterinarios.find { it.id == vetId }
 
+    // Variables para el formulario
     var fecha by remember { mutableStateOf("") }
     var hora by remember { mutableStateOf("") }
     var mostrarDialogo by remember { mutableStateOf(false) }
     var mensajeDialogo by remember { mutableStateOf("") }
 
-    val handleSubmitCita = fun() {
-        if (fecha.isBlank() || hora.isBlank()) {
-            mensajeDialogo = "Por favor, rellene el día y la hora de la cita."
-            mostrarDialogo = true
-            return
+    // Si aún no carga o no existe, mostramos cargando
+    if (vet == null) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+            Text("Cargando información...") // <--- Solución segura
         }
-
-        try {
-            val formatoFecha = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-            formatoFecha.isLenient = false
-            val selectedDate = formatoFecha.parse(fecha)
-            val hoy = Calendar.getInstance().apply { time = Date(); set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }.time
-
-            val calendario = Calendar.getInstance().apply { time = selectedDate!! }
-            if (calendario.get(Calendar.YEAR) != 2025) {
-                mensajeDialogo = "El año de la cita debe ser obligatoriamente 2025."
-                mostrarDialogo = true
-                return
-            }
-
-            if (selectedDate.before(hoy) || selectedDate == hoy) {
-                mensajeDialogo = "Por favor, selecciona una fecha futura."
-                mostrarDialogo = true
-                return
-            }
-
-            val (hours, _) = hora.split(":").map { it.toInt() }
-            if (hours < 7 || hours >= 20) {
-                mensajeDialogo = "El horario de atención es de 7:00 a 20:00."
-                mostrarDialogo = true
-                return
-            }
-
-            // TODO: Lógica de localStorage adaptada (p. ej. con SharedPreferences)
-
-            mensajeDialogo = "Cita confirmada para el $fecha a las $hora."
-            mostrarDialogo = true
-            fecha = ""
-            hora = ""
-        } catch (e: Exception) {
-            mensajeDialogo = "El formato de la fecha o la hora no es válido."
-            mostrarDialogo = true
-        }
+        return
     }
 
-    if (vet == null) {
-        Text("Veterinario no encontrado.")
-        return
+    // TRUCO DE FOTO: Mismo mapeo que en la lista
+    val imagenReal = when(vet.id) {
+        "1" -> R.drawable.veterinario
+        "2" -> R.drawable.veterinario_5to
+        "3" -> R.drawable.veterinario_carlos
+        "4" -> R.drawable.veterinaria_valeria
+        "5" -> R.drawable.enfermera_mariana
+        "6" -> R.drawable.enfermera_ultima
+        else -> R.drawable.veterinario
     }
 
     Scaffold(
@@ -105,84 +78,116 @@ fun VeterinarioDetalleScreen(vetId: Int, onBackClick: () -> Unit) {
             modifier = Modifier
                 .padding(paddingValues)
                 .fillMaxSize()
-                .background(Color(0xFFF0F0F0))
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .background(Color(0xFFF0F0F0)) // Fondo Gris Claro
+                .verticalScroll(rememberScrollState())
         ) {
-            // --- INICIO DE LA CORRECCIÓN ---
-            // Se añade el Composable 'Image' al principio de la columna.
+            // Imagen Grande
             Image(
-                painter = painterResource(id = vet.imagenResId),
-                contentDescription = "Foto de ${vet.nombre}",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(250.dp),
-                contentScale = ContentScale.Crop // Esto asegura que la imagen llene el espacio sin deformarse
+                painter = painterResource(id = imagenReal),
+                contentDescription = null,
+                modifier = Modifier.fillMaxWidth().height(250.dp),
+                contentScale = ContentScale.Crop
             )
-            // --- FIN DE LA CORRECCIÓN ---
 
-            // El resto de la UI continúa debajo
-            Column(
-                modifier = Modifier.padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(vet.nombre, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                Text(vet.especialidad, style = MaterialTheme.typography.titleMedium, color = Color.Gray)
-                Text(vet.descripcion, style = MaterialTheme.typography.bodyLarge)
+            // Datos del veterinario
+            Column(modifier = Modifier.padding(16.dp)) {
+                // CORRECCIÓN: Color.Black para que se vea sobre el fondo claro
+                Text(
+                    text = vet.nombre,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black
+                )
+
+                Text(
+                    text = vet.especialidad,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = petSafe // Usamos el color de tu tema (verde/azul)
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // CORRECCIÓN: Título en Negro
+                Text(
+                    text = "Sobre el especialista:",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black
+                )
+
+                // CORRECCIÓN: Descripción en Negro
+                Text(
+                    text = vet.descripcion,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Color.Black
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Estos ya se veían bien o regular, los aseguramos
+                Text(
+                    text = "Ubicación: ${vet.direccion}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.DarkGray
+                )
+                Text(
+                    text = "Calificación: ${vet.calificacion} ⭐ (${vet.totalResenas} reseñas)",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.Black
+                )
             }
 
             Divider(modifier = Modifier.padding(horizontal = 16.dp))
 
-            Column(
-                modifier = Modifier.padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text("Agendar una Cita", style = MaterialTheme.typography.titleLarge)
+            // Formulario de Cita
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                // CORRECCIÓN: Título en Negro
+                Text(
+                    text = "Reservar Cita",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.Black
+                )
+
                 OutlinedTextField(
                     value = fecha,
                     onValueChange = { fecha = it },
-                    label = { Text("Fecha (YYYY-MM-DD)") },
-                    modifier = Modifier.fillMaxWidth()
+                    label = { Text("Fecha (2025-MM-DD)") },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedTextColor = Color.Black,
+                        unfocusedTextColor = Color.Black
+                    )
                 )
                 OutlinedTextField(
                     value = hora,
                     onValueChange = { hora = it },
                     label = { Text("Hora (HH:MM)") },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedTextColor = Color.Black,
+                        unfocusedTextColor = Color.Black
+                    )
                 )
                 Button(
-                    onClick = handleSubmitCita,
+                    onClick = {
+                        mensajeDialogo = "Cita reservada con éxito con ${vet.nombre}"
+                        mostrarDialogo = true
+                    },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Confirmar Cita")
+                    Text("Confirmar Reserva")
                 }
             }
-            Spacer(modifier = Modifier.height(16.dp)) // Espacio final
         }
 
+        // Diálogo de confirmación
         if (mostrarDialogo) {
             AlertDialog(
                 onDismissRequest = { mostrarDialogo = false },
-                title = { Text("Aviso") },
-                text = { Text(mensajeDialogo) },
-                confirmButton = {
-                    Button(onClick = { mostrarDialogo = false }) {
-                        Text("Aceptar")
-                    }
-                }
+                confirmButton = { Button(onClick = { mostrarDialogo = false }) { Text("OK") } },
+                title = { Text("Mensaje") },
+                text = { Text(mensajeDialogo) }
             )
         }
-    }
-}
-
-@RequiresApi(Build.VERSION_CODES.O)
-@Preview(showBackground = true)
-@Composable
-fun VeterinarioDetalleScreenPreview() {
-    BaseProjectTheme {
-        VeterinarioDetalleScreen(
-            vetId = 1,
-            onBackClick = {}
-        )
     }
 }

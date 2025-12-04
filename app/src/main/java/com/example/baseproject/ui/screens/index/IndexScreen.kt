@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LocalHospital
-import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material.icons.filled.RateReview
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.*
@@ -32,7 +31,7 @@ import com.example.baseproject.ui.theme.petSafe
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun IndexScreen(
-    onLoginClick: () -> Unit // Acción para cuando se presiona el botón de Registro
+    onLoginClick: () -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -40,7 +39,7 @@ fun IndexScreen(
                 title = { Text("Pet Society", color = Color.White) },
                 actions = {
                     TextButton(onClick = onLoginClick) {
-                        Text("Registrate", color = Color.White)
+                        Text("Ingresar", color = Color.White)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -49,7 +48,6 @@ fun IndexScreen(
             )
         }
     ) { paddingValues ->
-        // Usamos LazyColumn para que toda la pantalla sea "scrollable" verticalmente
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -68,7 +66,7 @@ fun IndexScreen(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Todo lo que necesitas para tu mejor amigo, en un solo lugar.",
+                        text = "Cuidamos la salud y el bienestar de tu mascota.",
                         style = MaterialTheme.typography.bodyLarge,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.fillMaxWidth()
@@ -78,7 +76,7 @@ fun IndexScreen(
 
             item { Spacer(modifier = Modifier.height(32.dp)) }
 
-            // Sección "Nuestros Servicios"
+            // Sección "Nuestros Servicios" (SOLO LO QUE FUNCIONA)
             item {
                 Column {
                     Text(
@@ -86,30 +84,31 @@ fun IndexScreen(
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
+                    Text(
+                        text = "(Inicia sesión para acceder)",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color.Gray,
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
                     Spacer(modifier = Modifier.height(12.dp))
                     LazyRow(
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         contentPadding = PaddingValues(horizontal = 16.dp)
                     ) {
-                        item {
-                            FeatureCard(
-                                title = "Paseadores/cuidadores",
-                                icon = Icons.Default.Pets,
-                                onClick = {}
-                            )
-                        }
+                        // Solo Veterinarios
                         item {
                             FeatureCard(
                                 title = "Veterinarios",
                                 icon = Icons.Default.LocalHospital,
-                                onClick = {}
+                                onClick = onLoginClick
                             )
                         }
+                        // Solo Tienda
                         item {
                             FeatureCard(
-                                title = "Tiendas",
+                                title = "Tienda",
                                 icon = Icons.Default.ShoppingCart,
-                                onClick = {}
+                                onClick = onLoginClick
                             )
                         }
                     }
@@ -118,7 +117,7 @@ fun IndexScreen(
 
             item { Spacer(modifier = Modifier.height(24.dp)) }
 
-            // Sección "Comunidad"
+            // Sección "Comunidad" (SOLO RESEÑAS)
             item {
                 Column {
                     Text(
@@ -135,37 +134,27 @@ fun IndexScreen(
                             FeatureCard(
                                 title = "Reseñas",
                                 icon = Icons.Default.RateReview,
-                                onClick = {}
-                            )
-                        }
-                        item {
-                            FeatureCard(
-                                title = "Adopciones",
-                                icon = Icons.Default.Pets,
-                                onClick = {}
+                                onClick = onLoginClick
                             )
                         }
                     }
                 }
             }
 
-
             item { Spacer(modifier = Modifier.height(32.dp)) }
 
-            // 2. Añadimos el nuevo texto como un item en la LazyColumn
             item {
-                Text(
-                    text = "¡Logeate y descubre más funciones!",
-                    style = MaterialTheme.typography.titleMedium,
-                    textAlign = TextAlign.Center,
+                Button(
+                    onClick = onLoginClick,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 32.dp) // Padding para que no ocupe toda la línea
-                )
+                        .padding(horizontal = 32.dp)
+                ) {
+                    Text("¡Regístrate y comienza!")
+                }
             }
         }
     }
-
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -173,7 +162,8 @@ fun IndexScreen(
 private fun FeatureCard(title: String, icon: ImageVector, onClick: () -> Unit) {
     Card(
         onClick = onClick,
-        modifier = Modifier.width(140.dp)
+        modifier = Modifier.width(150.dp), // Un poco más anchas para que se vean mejor
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     )
     {
         Column(
@@ -195,17 +185,5 @@ private fun FeatureCard(title: String, icon: ImageVector, onClick: () -> Unit) {
                 textAlign = TextAlign.Center
             )
         }
-    }
-
-}
-
-
-@Preview(showBackground = true)
-@Composable
-fun ProfileScreenPreview() {
-    BaseProjectTheme {
-        IndexScreen(
-            onLoginClick = {}
-        )
     }
 }

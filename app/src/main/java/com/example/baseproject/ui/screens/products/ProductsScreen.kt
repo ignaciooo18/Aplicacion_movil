@@ -1,10 +1,16 @@
 package com.example.baseproject.ui.screens.products
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -13,158 +19,87 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.baseproject.model.Producto
+import com.example.baseproject.ui.viewmodel.ProductViewModel
 import com.example.baseproject.R
-import com.example.baseproject.ui.theme.BaseProjectTheme
 import com.example.baseproject.ui.theme.petSafe
-
-
-// MODELOS DE DATOS (Se mantienen intactos)
-data class Product(
-    val id: Int,
-    val name: String,
-    val description: String,
-    val price: String,
-    val imageResId: Int
-)
-
-// MOCK DATA (Se mantienen intactos)
-val mockProducts = listOf(
-    Product(
-        id = 1,
-        name = "Simparica Saronaler 40 mg (10 a 20 kg)",
-        description = "Lo más confiable y accesible para el cuidado de la mascota.",
-        price = "Precio no disponible",
-        imageResId = R.drawable.simparica
-    ),
-    Product(
-        id = 2,
-        name = "Mebermic Comprimido Oral",
-        description = "El mejor antiparasitario para el bienestar de las mascotas.",
-        price = "Precio no disponible",
-        imageResId = R.drawable.mebermic
-    ),
-    Product(
-        id = 3,
-        name = "NexGard Afoxolaner 28,3 mg",
-        description = "Más barato y afoxolaner al animal, ideal para el control de pulgas y garrapatas.",
-        price = "Precio no disponible",
-        imageResId = R.drawable.nexgard
-    ),
-    Product(
-        id = 4,
-        name = "Cotonitos Ultra Suave 400 u",
-        description = "Cotonitos extra suaves, ideales para la higiene diaria.",
-        price = "Precio no disponible",
-        imageResId = R.drawable.cotonitos
-    ),
-    Product(
-        id = 5,
-        name = "Shampoo Medicado (Botella)",
-        description = "Shampoo medicado para pelaje sensible y tratamiento de la piel.",
-        price = "Precio no disponible",
-        imageResId = R.drawable.shampoo
-    ),
-    Product(
-        id = 6,
-        name = "ARTRI-TAB Suplemento",
-        description = "Suplemento nutricional para la salud articular en perros y gatos.",
-        price = "Precio no disponible",
-        imageResId = R.drawable.artri_tab
-    )
-)
-
-// COMPOSABLES
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProductsScreen(
-    products: List<Product>, // Lista completa que recibe de la navegación
-    onProductClick: (Product) -> Unit,
-    onSearch: (String) -> Unit, // Mantenemos la función, pero hacemos el filtro local
-    onLogoutClick: () -> Unit
+    onProductClick: (Producto) -> Unit,
+    onBackClick: () -> Unit,
+    viewModel: ProductViewModel = viewModel()
 ) {
-    var searchText by remember { mutableStateOf("") }
+    val listaProductos by viewModel.productos.collectAsState()
+    var textoBusqueda by remember { mutableStateOf("") }
+    val colorFondo = Color(0xFFF0F4F8)
 
-    // 💡 LÓGICA DE FILTRADO FUNCIONAL
-    val filteredProducts = remember(searchText, products) {
-        if (searchText.isBlank()) {
-            products
+    val productosFiltrados = remember(textoBusqueda, listaProductos) {
+        if (textoBusqueda.isBlank()) {
+            listaProductos
         } else {
-            products.filter {
-                it.name.contains(searchText, ignoreCase = true) ||
-                        it.description.contains(searchText, ignoreCase = true)
+            listaProductos.filter {
+                it.nombre.contains(textoBusqueda, ignoreCase = true) ||
+                        it.descripcion.contains(textoBusqueda, ignoreCase = true)
             }
         }
     }
-    // ------------------------------------
 
     Scaffold(
         topBar = {
             TopAppBar(
-                // Título original (ya corregido el problema de corte en el TopAppBar)
-                title = { Text("Encuentra tu producto más barato", color = Color.White) },
-                actions = {
-                    TextButton(onClick = onLogoutClick) {
-                        Text("Cerrar sesión", color = Color.White)
+                title = { Text("Productos", color = Color.White) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(Icons.Default.ArrowBack, contentDescription = "Volver", tint = Color.White)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = petSafe
-                )
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = petSafe)
             )
         }
     ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .background(colorFondo)
                 .padding(paddingValues)
-                .padding(horizontal = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // 1.- Barra de Búsqueda
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                OutlinedTextField(
-                    value = searchText,
-                    onValueChange = {
-                        searchText = it // 💡 Actualiza el estado, lo que activa el filtro
-                        // onSearch(it)
-                    },
-                    label = { Text("Ingresa tu producto") },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f)
+                Text(
+                    text = "Encuentra el mejor precio",
+                    style = MaterialTheme.typography.headlineSmall
                 )
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                // El botón solo llama a la acción de búsqueda (la lógica ya está en el remember)
-                Button(onClick = { onSearch(searchText) }) {
-                    Text("Buscar")
-                }
+                OutlinedTextField(
+                    value = textoBusqueda,
+                    onValueChange = { textoBusqueda = it },
+                    placeholder = { Text("Buscar producto...") },
+                    modifier = Modifier.fillMaxWidth(),
+                    leadingIcon = { Icon(Icons.Default.Search, "Buscar") },
+                    shape = RoundedCornerShape(8.dp),
+                    colors = TextFieldDefaults.outlinedTextFieldColors(containerColor = Color.White)
+                )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // 2.- Productos
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
-                contentPadding = PaddingValues(bottom = 16.dp),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                modifier = Modifier.fillMaxSize()
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // 💡 USA LA LISTA FILTRADA
-                items(filteredProducts) { product ->
+                if (listaProductos.isEmpty()) {
+                    item { Text("Cargando productos...") }
+                }
+
+                items(productosFiltrados) { producto ->
                     ProductCard(
-                        product = product,
-                        onClick = { onProductClick(product) }
+                        product = producto,
+                        onCardClick = { onProductClick(producto) }
                     )
                 }
             }
@@ -172,74 +107,61 @@ fun ProductsScreen(
     }
 }
 
-// Composable para la tarjeta individual del producto (Se mantiene intacto)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProductCard(product: Product, onClick: () -> Unit) {
+fun ProductCard(product: Producto, onCardClick: () -> Unit) {
+    // ASIGNACIÓN DE FOTOS POR ID (Actualizado con 7 y 8)
+    val imageRes = when(product.id) {
+        "1" -> R.drawable.mebermic
+        "2" -> R.drawable.nexgard
+        "3" -> R.drawable.cotonitos
+        "4" -> R.drawable.regepipel
+        "5" -> R.drawable.artritabs
+        "6" -> R.drawable.nexgard11
+        "7" -> R.drawable.simparica
+        "8" -> R.drawable.shampoo
+        else -> R.drawable.nexgard
+    }
+
     Card(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().clickable { onCardClick() },
+        shape = RoundedCornerShape(12.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+        colors = CardDefaults.cardColors(containerColor = Color.White)
     ) {
-        Column(
-            modifier = Modifier.padding(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            // Imagen del producto
+        Column {
             Image(
-                painter = painterResource(id = product.imageResId),
-                contentDescription = product.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .height(120.dp)
-                    .fillMaxWidth()
+                painter = painterResource(id = imageRes),
+                contentDescription = product.nombre,
+                modifier = Modifier.fillMaxWidth().height(140.dp),
+                contentScale = ContentScale.Crop
             )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Nombre y precio
-            Text(
-                text = product.name,
-                fontWeight = FontWeight.Bold,
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.padding(horizontal = 4.dp)
-            )
-
-            // Descripción
-            Text(
-                text = product.description,
-                style = MaterialTheme.typography.bodySmall,
-                color = Color.Gray,
-                maxLines = 3,
-                minLines = 3,
-                modifier = Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp)
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Botón "Ver Detalle"
-            Button(
-                onClick = onClick,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = petSafe)
+            Column(
+                modifier = Modifier.padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text("Ver Detalle")
+                Text(
+                    text = product.nombre,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2
+                )
+                Text(
+                    text = product.descripcion,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.Gray,
+                    maxLines = 2
+                )
+                // Solo mostramos precio si la lista no está vacía
+                if (product.precios.isNotEmpty()) {
+                    Text(
+                        text = "Desde ${product.precios.first().precio}",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = petSafe,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
-    }
-}
-
-
-@Preview(showBackground = true)
-@Composable
-fun ProductsScreenPreview() {
-    BaseProjectTheme {
-        ProductsScreen(
-            products = mockProducts,
-            onProductClick = {},
-            onSearch = {},
-            onLogoutClick = {}
-        )
     }
 }

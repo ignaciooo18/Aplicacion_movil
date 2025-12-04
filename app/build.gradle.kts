@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -9,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.baseproject"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
@@ -65,7 +66,7 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material3:material3:1.1.2")
     implementation("androidx.compose.material:material-icons-extended")
 
     // Navigation Compose
@@ -84,4 +85,13 @@ dependencies {
     // Debug dependencies
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+
+    // Agrega o verifica que esté esta línea:
+    implementation("com.google.firebase:firebase-firestore")
+
+    // Y ya que estamos, asegura la plataforma de Firebase (el BOM):
+    implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
+
+    // LIBRERÍA DE PERMISOS (Para que funcione accompanist)
+    implementation("com.google.accompanist:accompanist-permissions:0.34.0")
 }
