@@ -1,15 +1,24 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+cat >> .gitignore << 'EOF'
+
+# Android AVD
+.android/
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+AppData/
+Cookies/
+*.lnk
+Configuración local/
+Datos de programa/
+Documents/
+Entorno de red/
+Impresoras/
+Menú Inicio/
+Mis documentos/
+Plantillas/
+Reciente/
+SendTo/
+Historial/
+EOF

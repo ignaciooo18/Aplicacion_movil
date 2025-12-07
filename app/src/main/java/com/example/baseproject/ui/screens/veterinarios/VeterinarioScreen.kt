@@ -13,104 +13,38 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.baseproject.model.Veterinario
+import com.example.baseproject.ui.viewmodel.VeterinarioViewModel
 import com.example.baseproject.R
-import com.example.baseproject.ui.theme.BaseProjectTheme
 import com.example.baseproject.ui.theme.petSafe
-
-data class Veterinario(
-    val id: Int,
-    val nombre: String,
-    val especialidad: String,
-    val descripcion: String,
-    val calificacion: Float,
-    val totalResenas: Int,
-    val imagenResId: Int
-)
-
-val veterinariosDeEjemplo = listOf(
-    Veterinario(
-        id = 1,
-        nombre = "Dr. Juan Pérez",
-        especialidad = "Cardiología y Cirugía",
-        descripcion = "Especialista en enfermedades cardíacas y procedimientos quirúrgicos complejos. Con más de 15 años de experiencia.",
-        calificacion = 4.0f,
-        totalResenas = 120,
-        imagenResId = R.drawable.veterinario
-    ),
-    Veterinario(
-        id = 2,
-        nombre = "Dr. Franco Maturaga",
-        especialidad = "Dermatología y Nutrición",
-        descripcion = "Experto en el cuidado de la piel y problemas de alergias. Ofrece planes de dieta personalizados para mascotas.",
-        calificacion = 5.0f,
-        totalResenas = 250,
-        imagenResId = R.drawable.veterinario_5to
-    ),
-    Veterinario(
-        id = 3,
-        nombre = "Dr. Carlos Varela",
-        especialidad = "Medicina General y Felinos",
-        descripcion = "Conocido por su trato amable y su paciencia con los gatos. Ofrece chequeos generales y vacunas de rutina.",
-        calificacion = 4.7f,
-        totalResenas = 80,
-        imagenResId = R.drawable.veterinario_carlos
-    ),
-    Veterinario(
-        id = 4,
-        nombre = "Dra. Laura Ramirez",
-        especialidad = "Odontología y Oftalmología",
-        descripcion = "Se especializa en el cuidado dental y ocular. Realiza limpiezas dentales y cirugías de cataratas.",
-        calificacion = 4.7f,
-        totalResenas = 15,
-        imagenResId = R.drawable.veterinaria_valeria
-    ),
-    Veterinario(
-        id = 5,
-        nombre = "Dra. Juana Roman",
-        especialidad = "Exóticos y Aves",
-        descripcion = "Única especialista en reptiles, aves y pequeños mamíferos. Su clínica cuenta con instalaciones especializadas.",
-        calificacion = 4.8f,
-        totalResenas = 190,
-        imagenResId = R.drawable.enfermera_mariana
-    ),
-    Veterinario(
-        id = 6,
-        nombre = "Dra. Marian Soto",
-        especialidad = "Medicina Deportiva y Rehabilitación",
-        descripcion = "Ayuda a perros de alto rendimiento y a mascotas en recuperación de lesiones. Ofrece terapias físicas y acupuntura.",
-        calificacion = 5.0f,
-        totalResenas = 65,
-        imagenResId = R.drawable.enfermera_ultima
-    )
-)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VeterinarioScreen(
     onBackClick: () -> Unit,
-    onVetClick: (Int) -> Unit
+    onVetClick: (String) -> Unit,
+    viewModel: VeterinarioViewModel = viewModel()
 ) {
+    val listaDesdeFirebase by viewModel.veterinarios.collectAsState()
+
     var textoBusqueda by remember { mutableStateOf("") }
     val colorFondo = Color(0xFFE0F2F1)
 
-    val veterinariosFiltrados = remember(textoBusqueda) {
+    val veterinariosFiltrados = remember(textoBusqueda, listaDesdeFirebase) {
         if (textoBusqueda.isBlank()) {
-            veterinariosDeEjemplo
+            listaDesdeFirebase
         } else {
-            veterinariosDeEjemplo.filter { veterinario ->
-                val nombreCoincide = veterinario.nombre.contains(textoBusqueda, ignoreCase = true)
-                val especialidadCoincide = veterinario.especialidad.contains(textoBusqueda, ignoreCase = true)
-                nombreCoincide || especialidadCoincide
+            listaDesdeFirebase.filter { vet ->
+                vet.nombre.contains(textoBusqueda, ignoreCase = true) ||
+                        vet.especialidad.contains(textoBusqueda, ignoreCase = true)
             }
         }
     }
@@ -134,40 +68,38 @@ fun VeterinarioScreen(
                 .background(colorFondo)
                 .padding(paddingValues)
         ) {
-            // Sección de Título y Búsqueda
+            // Buscador
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Text(
-                    text = "Encuentra a tu veterinario de confianza",
+                    text = "Encuentra a tu veterinario",
                     style = MaterialTheme.typography.headlineSmall
                 )
-                Row(
+                OutlinedTextField(
+                    value = textoBusqueda,
+                    onValueChange = { textoBusqueda = it },
+                    placeholder = { Text("Buscar por nombre o especialidad") },
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    OutlinedTextField(
-                        value = textoBusqueda,
-                        onValueChange = { textoBusqueda = it },
-                        placeholder = { Text("Buscar por nombre o especialidad") },
-                        modifier = Modifier.weight(1f),
-                        leadingIcon = { Icon(Icons.Default.Search, "Icono de búsqueda") },
-                        shape = RoundedCornerShape(8.dp),
-                        colors = TextFieldDefaults.outlinedTextFieldColors(containerColor = Color.White)
-                    )
-                    Button(onClick = { /* Búsqueda automática */ }, enabled = false) {
-                        Text("Buscar")
-                    }
-                }
+                    leadingIcon = { Icon(Icons.Default.Search, "") },
+                    shape = RoundedCornerShape(8.dp),
+                    colors = TextFieldDefaults.outlinedTextFieldColors(containerColor = Color.White)
+                )
             }
 
-            // Lista de Veterinarios
+            // Lista
             LazyColumn(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                // Mensaje si está cargando o no hay resultados
+                if (listaDesdeFirebase.isEmpty()) {
+                    item { Text("Cargando lista desde internet...", modifier = Modifier.padding(16.dp)) }
+                } else if (veterinariosFiltrados.isEmpty() && textoBusqueda.isNotBlank()) {
+                    item { Text("No se encontraron resultados.", modifier = Modifier.padding(16.dp)) }
+                }
+
                 items(veterinariosFiltrados) { veterinario ->
                     VeterinarioCard(
                         veterinario = veterinario,
@@ -179,9 +111,19 @@ fun VeterinarioScreen(
     }
 }
 
-// --- INICIO DE LA CORRECCIÓN ---
 @Composable
 fun VeterinarioCard(veterinario: Veterinario, onReservarClick: () -> Unit) {
+    // TRUCO: Asignamos la foto local según el ID de Firebase
+    val imagenReal = when(veterinario.id) {
+        "1" -> R.drawable.veterinario
+        "2" -> R.drawable.veterinario_5to
+        "3" -> R.drawable.veterinario_carlos
+        "4" -> R.drawable.veterinaria_valeria
+        "5" -> R.drawable.enfermera_mariana
+        "6" -> R.drawable.enfermera_ultima
+        else -> R.drawable.veterinario
+    }
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -189,73 +131,44 @@ fun VeterinarioCard(veterinario: Veterinario, onReservarClick: () -> Unit) {
         colors = CardDefaults.cardColors(containerColor = Color.White)
     ) {
         Column {
-            // 1. Se añade el Composable 'Image' que faltaba.
             Image(
-                painter = painterResource(id = veterinario.imagenResId),
-                contentDescription = "Foto de ${veterinario.nombre}",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(180.dp),
-                contentScale = ContentScale.Crop // 'Crop' hace que la imagen llene el espacio sin deformarse
+                painter = painterResource(id = imagenReal),
+                contentDescription = null,
+                modifier = Modifier.fillMaxWidth().height(180.dp),
+                contentScale = ContentScale.Crop
             )
 
-            // 2. El resto del contenido de la tarjeta va debajo de la imagen.
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Text(veterinario.nombre, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(veterinario.especialidad, style = MaterialTheme.typography.bodyMedium, color = Color.Gray)
-                Text(veterinario.descripcion, style = MaterialTheme.typography.bodyMedium, maxLines = 3) // Limita las líneas para que no sea muy largo
+                Spacer(modifier = Modifier.height(4.dp))
+                // Descripción corta (máximo 2 líneas)
+                Text(veterinario.descripcion, maxLines = 2, style = MaterialTheme.typography.bodySmall)
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    RatingBar(rating = veterinario.calificacion)
-                    Text(
-                        text = "${veterinario.calificacion} (${veterinario.totalResenas} reseñas)",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.Gray
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RatingBar(rating = veterinario.calificacion.toFloat())
+                    Text(" ${veterinario.calificacion} (${veterinario.totalResenas})", style = MaterialTheme.typography.bodySmall)
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
-
-                Button(
-                    onClick = onReservarClick,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(8.dp)
-                ) {
-                    Text("Reservar cita")
+                Button(onClick = onReservarClick, modifier = Modifier.fillMaxWidth()) {
+                    Text("Ver Detalles")
                 }
             }
         }
     }
 }
-// --- FIN DE LA CORRECCIÓN ---
 
 @Composable
-fun RatingBar(rating: Float, stars: Int = 5, starColor: Color = Color(0xFFFFC107)) {
+fun RatingBar(rating: Float) {
     Row {
-        val fullStars = kotlin.math.floor(rating).toInt()
-        val emptyStars = stars - fullStars
-        repeat(fullStars) {
-            Icon(Icons.Filled.Star, contentDescription = null, tint = starColor)
+        repeat(5) { index ->
+            Icon(
+                if (index < rating) Icons.Filled.Star else Icons.Filled.StarBorder,
+                contentDescription = null,
+                tint = Color(0xFFFFC107),
+                modifier = Modifier.size(16.dp)
+            )
         }
-        repeat(emptyStars) {
-            Icon(Icons.Filled.StarBorder, contentDescription = null, tint = starColor)
-        }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun VeterinarioScreenPreview() {
-    BaseProjectTheme {
-        VeterinarioScreen(
-            onBackClick = { },
-            onVetClick = { }
-        )
     }
 }

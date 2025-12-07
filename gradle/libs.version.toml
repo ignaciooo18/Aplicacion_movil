@@ -1,0 +1,20 @@
+
+[versions]
+androidApplication = "8.2.0"
+jetbrainsKotlinAndroid = "1.9.20"
+googleGmsGoogleServices = "4.4.1"
+kotlinxKover = "0.7.6"
+mannodermausAndroidJunit5 = "1.10.0.0"
+
+[libraries]
+# Aquí irían tus dependencias si las centralizas, pero lo omitimos por simplicidad.
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "androidApplication" }
+jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "jetbrainsKotlinAndroid" }
+google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
+kotlinx-kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kotlinxKover" }
+mannodermaus-android-junit5 = { id = "de.mannodermaus.android-junit5", version.ref = "mannodermausAndroidJunit5" }
+
+[bundles]
+# Aquí irían grupos de dependencias
