@@ -1,0 +1,272 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Validators</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.baseproject.utils</a>
+</div>
+
+<h1>Coverage Summary for Class: Validators (com.example.baseproject.utils)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Validators</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (16/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    88.3%
+  </span>
+  <span class="absValue">
+    (113/128)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    98.8%
+  </span>
+  <span class="absValue">
+    (80/81)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.baseproject.utils
+&nbsp;
+<b class="fc">&nbsp;object Validators {</b>
+&nbsp;
+&nbsp;
+&nbsp;    fun validateProductName(name: String?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="fc">&nbsp;            name.isNullOrBlank() -&gt; ValidationResult.Error(&quot;El nombre no puede estar vacío&quot;)</b>
+<b class="fc">&nbsp;            name.length &lt; 3 -&gt; ValidationResult.Error(&quot;El nombre debe tener al menos 3 caracteres&quot;)</b>
+<b class="fc">&nbsp;            name.length &gt; 100 -&gt; ValidationResult.Error(&quot;El nombre no puede exceder 100 caracteres&quot;)</b>
+<b class="fc">&nbsp;            !name.matches(Regex(&quot;^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\\s.-]+$&quot;)) -&gt;</b>
+<b class="fc">&nbsp;                ValidationResult.Error(&quot;El nombre contiene caracteres no válidos&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validateProductPrice(price: Double?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="fc">&nbsp;            price == null -&gt; ValidationResult.Error(&quot;El precio no puede ser nulo&quot;)</b>
+<b class="fc">&nbsp;            price &lt; 0 -&gt; ValidationResult.Error(&quot;El precio no puede ser negativo&quot;)</b>
+<b class="fc">&nbsp;            price == 0.0 -&gt; ValidationResult.Error(&quot;El precio debe ser mayor a 0&quot;)</b>
+<b class="fc">&nbsp;            price &gt; 1_000_000 -&gt; ValidationResult.Error(&quot;El precio excede el límite permitido&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validateProductStock(stock: Int?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="fc">&nbsp;            stock == null -&gt; ValidationResult.Error(&quot;El stock no puede ser nulo&quot;)</b>
+<b class="fc">&nbsp;            stock &lt; 0 -&gt; ValidationResult.Error(&quot;El stock no puede ser negativo&quot;)</b>
+<b class="fc">&nbsp;            stock &gt; 10_000 -&gt; ValidationResult.Error(&quot;El stock excede el límite permitido&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validateProductDescription(description: String?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="pc">&nbsp;            description.isNullOrBlank() -&gt; ValidationResult.Error(&quot;La descripción no puede estar vacía&quot;)</b>
+<b class="fc">&nbsp;            description.length &lt; 10 -&gt; ValidationResult.Error(&quot;La descripción debe tener al menos 10 caracteres&quot;)</b>
+<b class="fc">&nbsp;            description.length &gt; 500 -&gt; ValidationResult.Error(&quot;La descripción no puede exceder 500 caracteres&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    fun validateVetName(name: String?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="pc">&nbsp;            name.isNullOrBlank() -&gt; ValidationResult.Error(&quot;El nombre no puede estar vacío&quot;)</b>
+<b class="fc">&nbsp;            name.length &lt; 2 -&gt; ValidationResult.Error(&quot;El nombre debe tener al menos 2 caracteres&quot;)</b>
+<b class="pc">&nbsp;            name.length &gt; 100 -&gt; ValidationResult.Error(&quot;El nombre no puede exceder 100 caracteres&quot;)</b>
+&nbsp;            // Acepta letras, tildes, ñ, espacios, puntos y guiones
+<b class="fc">&nbsp;            !name.matches(Regex(&quot;^[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s.-]+$&quot;)) -&gt;</b>
+<b class="fc">&nbsp;                ValidationResult.Error(&quot;El nombre solo puede contener letras, espacios, puntos y guiones&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    fun validateVetAddress(address: String?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="pc">&nbsp;            address.isNullOrBlank() -&gt; ValidationResult.Error(&quot;La dirección no puede estar vacía&quot;)</b>
+<b class="fc">&nbsp;            address.length &lt; 5 -&gt; ValidationResult.Error(&quot;La dirección debe tener al menos 5 caracteres&quot;)</b>
+<b class="fc">&nbsp;            address.length &gt; 200 -&gt; ValidationResult.Error(&quot;La dirección no puede exceder 200 caracteres&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validateVetPhone(phone: String?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="pc">&nbsp;            phone.isNullOrBlank() -&gt; ValidationResult.Error(&quot;El teléfono no puede estar vacío&quot;)</b>
+<b class="fc">&nbsp;            !phone.matches(Regex(&quot;^\\+?[0-9]{8,15}$&quot;)) -&gt;</b>
+<b class="fc">&nbsp;                ValidationResult.Error(&quot;El teléfono debe tener entre 8 y 15 dígitos&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validateVetEmail(email: String?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="pc">&nbsp;            email.isNullOrBlank() -&gt; ValidationResult.Error(&quot;El email no puede estar vacío&quot;)</b>
+<b class="fc">&nbsp;            !email.matches(Regex(&quot;^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;)) -&gt;</b>
+<b class="fc">&nbsp;                ValidationResult.Error(&quot;El formato del email no es válido&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validateVetSpecialty(specialty: String?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="pc">&nbsp;            specialty.isNullOrBlank() -&gt; ValidationResult.Error(&quot;La especialidad no puede estar vacía&quot;)</b>
+<b class="fc">&nbsp;            specialty.length &lt; 3 -&gt; ValidationResult.Error(&quot;La especialidad debe tener al menos 3 caracteres&quot;)</b>
+<b class="fc">&nbsp;            specialty.length &gt; 50 -&gt; ValidationResult.Error(&quot;La especialidad no puede exceder 50 caracteres&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    fun validateReviewRating(rating: Int?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="fc">&nbsp;            rating == null -&gt; ValidationResult.Error(&quot;La calificación no puede ser nula&quot;)</b>
+<b class="fc">&nbsp;            rating &lt; 1 -&gt; ValidationResult.Error(&quot;La calificación mínima es 1&quot;)</b>
+<b class="fc">&nbsp;            rating &gt; 5 -&gt; ValidationResult.Error(&quot;La calificación máxima es 5&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validateReviewComment(comment: String?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="pc">&nbsp;            comment.isNullOrBlank() -&gt; ValidationResult.Error(&quot;El comentario no puede estar vacío&quot;)</b>
+<b class="fc">&nbsp;            comment.length &lt; 10 -&gt; ValidationResult.Error(&quot;El comentario debe tener al menos 10 caracteres&quot;)</b>
+<b class="fc">&nbsp;            comment.length &gt; 500 -&gt; ValidationResult.Error(&quot;El comentario no puede exceder 500 caracteres&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    fun validateId(id: String?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="pc">&nbsp;            id.isNullOrBlank() -&gt; ValidationResult.Error(&quot;El ID no puede estar vacío&quot;)</b>
+<b class="fc">&nbsp;            id.length &lt; 3 -&gt; ValidationResult.Error(&quot;El ID debe tener al menos 3 caracteres&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validateUrl(url: String?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="pc">&nbsp;            url.isNullOrBlank() -&gt; ValidationResult.Error(&quot;La URL no puede estar vacía&quot;)</b>
+<b class="fc">&nbsp;            !url.matches(Regex(&quot;^https?://.*&quot;)) -&gt;</b>
+<b class="fc">&nbsp;                ValidationResult.Error(&quot;La URL debe comenzar con http:// o https://&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validateDate(timestamp: Long?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="pc">&nbsp;            timestamp == null -&gt; ValidationResult.Error(&quot;La fecha no puede ser nula&quot;)</b>
+<b class="fc">&nbsp;            timestamp &lt; 0 -&gt; ValidationResult.Error(&quot;La fecha no puede ser negativa&quot;)</b>
+<b class="pc">&nbsp;            timestamp &gt; System.currentTimeMillis() + 31536000000L -&gt; // +1 año</b>
+<b class="nc">&nbsp;                ValidationResult.Error(&quot;La fecha no puede estar muy en el futuro&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validateDiscount(discount: Double?): ValidationResult {
+<b class="fc">&nbsp;        return when {</b>
+<b class="pc">&nbsp;            discount == null -&gt; ValidationResult.Error(&quot;El descuento no puede ser nulo&quot;)</b>
+<b class="fc">&nbsp;            discount &lt; 0 -&gt; ValidationResult.Error(&quot;El descuento no puede ser negativo&quot;)</b>
+<b class="fc">&nbsp;            discount &gt; 100 -&gt; ValidationResult.Error(&quot;El descuento no puede ser mayor a 100%&quot;)</b>
+<b class="fc">&nbsp;            else -&gt; ValidationResult.Success</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;sealed class ValidationResult {
+&nbsp;    object Success : ValidationResult()
+&nbsp;    data class Error(val message: String) : ValidationResult()
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-09 10:33</div>
+</div>
+</body>
+</html>

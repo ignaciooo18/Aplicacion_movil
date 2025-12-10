@@ -8,25 +8,25 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-open class VeterinarioViewModel(
-    private val repository: VeterinaryRepository
-) : ViewModel() {
+class VeterinarioViewModel : ViewModel() {
 
+    // Instancia del repositorio que creamos antes
+    private val repository = VeterinaryRepository()
+
+    // Estado que observará la pantalla (comienza con lista vacía)
     private val _veterinarios = MutableStateFlow<List<Veterinario>>(emptyList())
-    open val veterinarios: StateFlow<List<Veterinario>> = _veterinarios
+    val veterinarios: StateFlow<List<Veterinario>> = _veterinarios
 
     init {
+        // Apenas se crea el ViewModel, vamos a buscar los datos
         cargarVeterinarios()
     }
 
-    internal open fun cargarVeterinarios() {
+    private fun cargarVeterinarios() {
         viewModelScope.launch {
-            try {
-                val lista = repository.getVeterinarios()
-                _veterinarios.value = lista
-            } catch (e: Exception) {
-                _veterinarios.value = emptyList()
-            }
+            // Llamamos a la función del repositorio (Repository)
+            val lista = repository.getVeterinarios()
+            _veterinarios.value = lista
         }
     }
 }

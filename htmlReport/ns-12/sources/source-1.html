@@ -1,0 +1,339 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PetProfile</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.baseproject.ui.screens.profile</a>
+</div>
+
+<h1>Coverage Summary for Class: PetProfile (com.example.baseproject.ui.screens.profile)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PetProfile</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.baseproject.ui.screens.profile
+&nbsp;
+&nbsp;import androidx.compose.foundation.Image
+&nbsp;import androidx.compose.foundation.layout.*
+&nbsp;import androidx.compose.foundation.lazy.LazyColumn
+&nbsp;import androidx.compose.material3.*
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.graphics.Color
+&nbsp;import androidx.compose.ui.layout.ContentScale
+&nbsp;import androidx.compose.ui.res.painterResource
+&nbsp;import androidx.compose.ui.text.font.FontWeight
+&nbsp;import androidx.compose.ui.tooling.preview.Preview
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import com.example.baseproject.R
+&nbsp;import com.example.baseproject.ui.theme.BaseProjectTheme
+&nbsp;import com.example.baseproject.ui.theme.petSafe
+&nbsp;
+&nbsp;//MODELOS DE DATOS
+&nbsp;data class UserProfile(
+&nbsp;    val name: String,
+&nbsp;    val age: String,
+&nbsp;    val email: String,
+&nbsp;    val avatarResId: Int?
+&nbsp;)
+&nbsp;
+<b class="nc">&nbsp;data class PetProfile(</b>
+<b class="nc">&nbsp;    val name: String,</b>
+<b class="nc">&nbsp;    val type: String,</b>
+<b class="nc">&nbsp;    val age: String,</b>
+<b class="nc">&nbsp;    val description: String,</b>
+<b class="nc">&nbsp;    val photoResId: Int?</b>
+&nbsp;)
+&nbsp;
+&nbsp;
+&nbsp;val mockUser = UserProfile(
+&nbsp;    name = &quot;María González&quot;,
+&nbsp;    age = &quot;24 años&quot;,
+&nbsp;    email = &quot;maria.gonzalez@gmail.com&quot;,
+&nbsp;    avatarResId = R.drawable.maria_avatar
+&nbsp;)
+&nbsp;
+&nbsp;val mockPet = PetProfile(
+&nbsp;    name = &quot;Luna&quot;,
+&nbsp;    type = &quot;Gato&quot;,
+&nbsp;    age = &quot;2 años&quot;,
+&nbsp;    description = &quot;Le encanta dormir sobre teclados&quot;,
+&nbsp;    photoResId = R.drawable.luna_photo
+&nbsp;)
+&nbsp;
+&nbsp;//COMPOSABLES
+&nbsp;
+&nbsp;@OptIn(ExperimentalMaterial3Api::class)
+&nbsp;@Composable
+&nbsp;fun ProfileScreen(
+&nbsp;    user: UserProfile,
+&nbsp;    pet: PetProfile,
+&nbsp;    onLogoutClick: () -&gt; Unit,
+&nbsp;    //Función para ir a la pantalla &quot;editar perfil&quot;
+&nbsp;    onEditProfileClick: () -&gt; Unit
+&nbsp;) {
+&nbsp;    Scaffold(
+&nbsp;        topBar = {
+&nbsp;            TopAppBar(
+&nbsp;                title = { Text(&quot;Perfil de Usuario&quot;, color = Color.White) },
+&nbsp;                actions = {
+&nbsp;                    TextButton(onClick = onLogoutClick) {
+&nbsp;                        Text(&quot;Cerrar sesión&quot;, color = Color.White)
+&nbsp;                    }
+&nbsp;                },
+&nbsp;                colors = TopAppBarDefaults.topAppBarColors(
+&nbsp;                    containerColor = petSafe
+&nbsp;                )
+&nbsp;            )
+&nbsp;        }
+&nbsp;    ) { paddingValues -&gt;
+&nbsp;        LazyColumn(
+&nbsp;            modifier = Modifier
+&nbsp;                .fillMaxSize()
+&nbsp;                .padding(paddingValues)
+&nbsp;                .padding(horizontal = 16.dp),
+&nbsp;            contentPadding = PaddingValues(top = 16.dp, bottom = 64.dp),
+&nbsp;            horizontalAlignment = Alignment.CenterHorizontally,
+&nbsp;            verticalArrangement = Arrangement.spacedBy(16.dp)
+&nbsp;        ) {
+&nbsp;            item {
+&nbsp;                Row(
+&nbsp;                    modifier = Modifier.fillMaxWidth(),
+&nbsp;                    horizontalArrangement = Arrangement.Center,
+&nbsp;                    verticalAlignment = Alignment.Top
+&nbsp;                ) {
+&nbsp;                    //Información Personal
+&nbsp;                    ProfileCard(
+&nbsp;                        title = &quot;Información Personal&quot;,
+&nbsp;                        modifier = Modifier
+&nbsp;                            .weight(1f)
+&nbsp;                            .padding(end = 8.dp)
+&nbsp;                    ) {
+&nbsp;
+&nbsp;                        UserContent(user = user, onEditProfileClick = onEditProfileClick)
+&nbsp;                    }
+&nbsp;
+&nbsp;                    //Mi Mascota
+&nbsp;                    ProfileCard(
+&nbsp;                        title = &quot;Mi Mascota&quot;,
+&nbsp;                        modifier = Modifier
+&nbsp;                            .weight(1f)
+&nbsp;                            .padding(start = 8.dp)
+&nbsp;                    ) {
+&nbsp;                        PetContent(pet = pet)
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;//Composable para la estructura de las tarjetas
+&nbsp;@Composable
+&nbsp;fun ProfileCard(
+&nbsp;    title: String,
+&nbsp;    modifier: Modifier = Modifier,
+&nbsp;    content: @Composable () -&gt; Unit
+&nbsp;) {
+&nbsp;    Card(
+&nbsp;        modifier = modifier.fillMaxWidth(),
+&nbsp;        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+&nbsp;    ) {
+&nbsp;        Column(modifier = Modifier.padding(16.dp)) {
+&nbsp;            Text(
+&nbsp;                text = title,
+&nbsp;                style = MaterialTheme.typography.titleMedium,
+&nbsp;                fontWeight = FontWeight.Bold,
+&nbsp;                modifier = Modifier.padding(bottom = 8.dp)
+&nbsp;            )
+&nbsp;            Divider()
+&nbsp;            Spacer(modifier = Modifier.height(8.dp))
+&nbsp;            content()
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;//Contenido de la tarjeta de el usuario
+&nbsp;@Composable
+&nbsp;fun UserContent(user: UserProfile, onEditProfileClick: () -&gt; Unit) {
+&nbsp;    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+&nbsp;        Card(
+&nbsp;            modifier = Modifier.size(90.dp),
+&nbsp;            shape = MaterialTheme.shapes.extraLarge
+&nbsp;        ) {
+&nbsp;            Image(
+&nbsp;                painter = painterResource(id = user.avatarResId ?: R.drawable.ic_launcher_foreground),
+&nbsp;                contentDescription = &quot;Avatar de Usuario&quot;,
+&nbsp;                contentScale = ContentScale.Crop,
+&nbsp;                modifier = Modifier.fillMaxSize()
+&nbsp;            )
+&nbsp;        }
+&nbsp;        Spacer(modifier = Modifier.height(16.dp))
+&nbsp;
+&nbsp;        ProfileInfoField(label = &quot;Nombre&quot;, value = user.name)
+&nbsp;        ProfileInfoField(label = &quot;Edad&quot;, value = user.age)
+&nbsp;        ProfileInfoField(label = &quot;Correo&quot;, value = user.email)
+&nbsp;
+&nbsp;        Spacer(modifier = Modifier.height(24.dp))
+&nbsp;
+&nbsp;        //Btoón &quot;editar perfil&quot;
+&nbsp;        Button(
+&nbsp;            onClick = onEditProfileClick,
+&nbsp;            modifier = Modifier.fillMaxWidth(0.8f) // Lo hacemos un poco más angosto para centrarlo
+&nbsp;        ) {
+&nbsp;            Text(&quot;Editar Perfil&quot;)
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;//Contenido de la tarjeta de la mascota
+&nbsp;@Composable
+&nbsp;fun PetContent(pet: PetProfile) {
+&nbsp;    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+&nbsp;        Card(
+&nbsp;            modifier = Modifier
+&nbsp;                .fillMaxWidth()
+&nbsp;                .height(120.dp),
+&nbsp;        ) {
+&nbsp;            Image(
+&nbsp;                painter = painterResource(id = pet.photoResId ?: R.drawable.ic_launcher_foreground),
+&nbsp;                contentDescription = &quot;Foto de Mascota&quot;,
+&nbsp;                contentScale = ContentScale.Crop,
+&nbsp;                modifier = Modifier.fillMaxSize()
+&nbsp;            )
+&nbsp;        }
+&nbsp;        Spacer(modifier = Modifier.height(16.dp))
+&nbsp;
+&nbsp;        ProfileInfoField(label = &quot;Tipo&quot;, value = pet.type)
+&nbsp;        ProfileInfoField(label = &quot;Edad&quot;, value = pet.age)
+&nbsp;
+&nbsp;        Spacer(modifier = Modifier.height(8.dp))
+&nbsp;
+&nbsp;        Button(
+&nbsp;            onClick = {},
+&nbsp;            colors = ButtonDefaults.buttonColors(containerColor = petSafe)
+&nbsp;        ) {
+&nbsp;            Text(&quot;Datos curiosos&quot;)
+&nbsp;        }
+&nbsp;        Text(pet.description, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;
+&nbsp;@Composable
+&nbsp;fun ProfileInfoField(label: String, value: String) {
+&nbsp;    Column(modifier = Modifier
+&nbsp;        .fillMaxWidth()
+&nbsp;        .padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;        Text(label, style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+&nbsp;        Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+&nbsp;        Divider(modifier = Modifier.padding(top = 4.dp))
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;
+&nbsp;@Preview(showBackground = true)
+&nbsp;@Composable
+&nbsp;fun ProfileScreenPreview() {
+&nbsp;    BaseProjectTheme {
+&nbsp;        ProfileScreen(
+&nbsp;            user = mockUser,
+&nbsp;            pet = mockPet,
+&nbsp;            onLogoutClick = {},
+&nbsp;            onEditProfileClick = {}
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-09 10:33</div>
+</div>
+</body>
+</html>

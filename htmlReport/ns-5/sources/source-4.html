@@ -1,0 +1,242 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > WelcomeScreenKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.baseproject.ui.screens</a>
+</div>
+
+<h1>Coverage Summary for Class: WelcomeScreenKt (com.example.baseproject.ui.screens)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">WelcomeScreenKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/37)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">WelcomeScreenKt$WelcomeScreen$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">WelcomeScreenKt$WelcomeScreen$3</td>
+  </tr>
+  <tr>
+    <td class="name">WelcomeScreenKt$WelcomeScreenDarkPreview$1</td>
+  </tr>
+  <tr>
+    <td class="name">WelcomeScreenKt$WelcomeScreenPreview$1</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/38)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.baseproject.ui.screens
+&nbsp;
+&nbsp;import androidx.compose.foundation.layout.Arrangement
+&nbsp;import androidx.compose.foundation.layout.Column
+&nbsp;import androidx.compose.foundation.layout.Spacer
+&nbsp;import androidx.compose.foundation.layout.fillMaxSize
+&nbsp;import androidx.compose.foundation.layout.height
+&nbsp;import androidx.compose.foundation.layout.padding
+&nbsp;import androidx.compose.material3.Button
+&nbsp;import androidx.compose.material3.MaterialTheme
+&nbsp;import androidx.compose.material3.Text
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.res.stringResource
+&nbsp;import androidx.compose.ui.text.style.TextAlign
+&nbsp;import androidx.compose.ui.tooling.preview.Preview
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import com.example.baseproject.R
+&nbsp;import com.example.baseproject.ui.theme.BaseAndroidProjectTheme
+&nbsp;
+&nbsp;@Composable
+&nbsp;fun WelcomeScreen(
+<b class="nc">&nbsp;    modifier: Modifier = Modifier,</b>
+<b class="nc">&nbsp;    onGetStartedClick: () -&gt; Unit = {}</b>
+<b class="nc">&nbsp;) {</b>
+<b class="nc">&nbsp;    Column(</b>
+<b class="nc">&nbsp;        modifier = modifier</b>
+<b class="nc">&nbsp;            .fillMaxSize()</b>
+<b class="nc">&nbsp;            .padding(24.dp),</b>
+<b class="nc">&nbsp;        horizontalAlignment = Alignment.CenterHorizontally,</b>
+<b class="nc">&nbsp;        verticalArrangement = Arrangement.Center</b>
+&nbsp;    ) {
+<b class="nc">&nbsp;        Text(</b>
+<b class="nc">&nbsp;            text = stringResource(id = R.string.welcome_title),</b>
+<b class="nc">&nbsp;            style = MaterialTheme.typography.titleLarge,</b>
+<b class="nc">&nbsp;            color = MaterialTheme.colorScheme.primary,</b>
+<b class="nc">&nbsp;            textAlign = TextAlign.Center</b>
+&nbsp;        )
+&nbsp;
+<b class="nc">&nbsp;        Spacer(modifier = Modifier.height(16.dp))</b>
+&nbsp;
+<b class="nc">&nbsp;        Text(</b>
+<b class="nc">&nbsp;            text = stringResource(id = R.string.welcome_subtitle),</b>
+<b class="nc">&nbsp;            style = MaterialTheme.typography.titleMedium,</b>
+<b class="nc">&nbsp;            color = MaterialTheme.colorScheme.onBackground,</b>
+<b class="nc">&nbsp;            textAlign = TextAlign.Center</b>
+&nbsp;        )
+&nbsp;
+<b class="nc">&nbsp;        Spacer(modifier = Modifier.height(32.dp))</b>
+&nbsp;
+<b class="nc">&nbsp;        Text(</b>
+<b class="nc">&nbsp;            text = stringResource(id = R.string.welcome_description),</b>
+<b class="nc">&nbsp;            style = MaterialTheme.typography.bodyLarge,</b>
+<b class="nc">&nbsp;            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),</b>
+<b class="nc">&nbsp;            textAlign = TextAlign.Center</b>
+&nbsp;        )
+&nbsp;
+<b class="nc">&nbsp;        Spacer(modifier = Modifier.height(48.dp))</b>
+&nbsp;
+<b class="nc">&nbsp;        Button(</b>
+<b class="nc">&nbsp;            onClick = onGetStartedClick</b>
+&nbsp;        ) {
+&nbsp;            Text(text = stringResource(id = R.string.get_started))
+&nbsp;        }
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;}</b>
+&nbsp;
+&nbsp;@Preview(showBackground = true)
+&nbsp;@Composable
+<b class="nc">&nbsp;fun WelcomeScreenPreview() {</b>
+<b class="nc">&nbsp;    BaseAndroidProjectTheme {</b>
+&nbsp;        WelcomeScreen()
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+&nbsp;
+&nbsp;@Preview(showBackground = true, uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
+&nbsp;@Composable
+<b class="nc">&nbsp;fun WelcomeScreenDarkPreview() {</b>
+<b class="nc">&nbsp;    BaseAndroidProjectTheme {</b>
+&nbsp;        WelcomeScreen()
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-09 10:33</div>
+</div>
+</body>
+</html>

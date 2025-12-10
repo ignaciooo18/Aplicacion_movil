@@ -1,0 +1,263 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ShowcaseRoutes</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.baseproject.ui.navigation</a>
+</div>
+
+<h1>Coverage Summary for Class: ShowcaseRoutes (com.example.baseproject.ui.navigation)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+</tr>
+<tr>
+  <td class="name">ShowcaseRoutes</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.baseproject.ui.navigation
+&nbsp;
+&nbsp;import android.net.Uri
+&nbsp;import android.os.Build
+&nbsp;import androidx.activity.compose.rememberLauncherForActivityResult
+&nbsp;import androidx.activity.result.contract.ActivityResultContracts
+&nbsp;import androidx.annotation.RequiresApi
+&nbsp;import androidx.compose.runtime.*
+&nbsp;import androidx.compose.runtime.getValue
+&nbsp;import androidx.compose.runtime.setValue
+&nbsp;import androidx.navigation.NavHostController
+&nbsp;import androidx.navigation.NavType
+&nbsp;import androidx.navigation.compose.NavHost
+&nbsp;import androidx.navigation.compose.composable
+&nbsp;import androidx.navigation.compose.rememberNavController
+&nbsp;import androidx.navigation.navArgument
+&nbsp;import com.example.baseproject.ui.screens.MainScreen
+&nbsp;import com.example.baseproject.ui.screens.index.IndexScreen
+&nbsp;import com.example.baseproject.ui.screens.inicio.InicioScreen
+&nbsp;import com.example.baseproject.ui.screens.login.LoginScreen
+&nbsp;import com.example.baseproject.ui.screens.products.*
+&nbsp;import com.example.baseproject.ui.screens.profile.ProfileScreen
+&nbsp;import com.example.baseproject.ui.screens.profile.mockPet
+&nbsp;import com.example.baseproject.ui.screens.profile.mockUser
+&nbsp;import com.example.baseproject.ui.screens.reviews.AddReviewScreen
+&nbsp;import com.example.baseproject.ui.screens.reviews.VerResenasScreen
+&nbsp;import com.example.baseproject.ui.screens.veterinariodet.VeterinarioDetalleScreen
+&nbsp;import com.example.baseproject.ui.screens.veterinarios.VeterinarioScreen
+&nbsp;
+&nbsp;// MOCKS DE DATOS
+&nbsp;val mockUserForNav = mockUser
+&nbsp;val mockPetForNav = mockPet
+&nbsp;
+&nbsp;object ShowcaseRoutes {
+&nbsp;    // --- RUTAS PRINCIPALES ---
+&nbsp;    const val MAIN = &quot;main&quot;
+&nbsp;    const val LOGIN = &quot;login&quot;
+&nbsp;    const val INDEX = &quot;index&quot;
+&nbsp;    const val INICIO = &quot;inicio&quot;
+&nbsp;    const val REGISTER = &quot;register_route&quot;
+&nbsp;
+&nbsp;    // --- RUTAS DE PRODUCTOS ---
+&nbsp;    const val PRODUCTS = &quot;products_route&quot;
+&nbsp;    const val DETALLE_PRODUCTO = &quot;detalle_producto/{productId}&quot;
+&nbsp;
+&nbsp;    // --- RUTAS DE VETERINARIOS ---
+&nbsp;    const val VETERINARIOS = &quot;veterinarios&quot;
+&nbsp;    const val VETERINARIO_DETALLE = &quot;veterinarios/{vetId}&quot;
+&nbsp;
+&nbsp;    // --- OTRAS RUTAS ---
+&nbsp;    const val PROFILE = &quot;profile_route&quot;
+&nbsp;    const val EDIT_PROFILE = &quot;edit_profile_route&quot;
+&nbsp;    const val ADD_REVIEW = &quot;add_review_route&quot;
+&nbsp;    const val VIEW_REVIEW = &quot;view_review&quot;
+&nbsp;
+&nbsp;    // --- RUTAS DE COMPONENTES ---
+&nbsp;    const val BUTTONS = &quot;buttons&quot;
+&nbsp;    const val TEXT_FIELDS = &quot;textfields&quot;
+&nbsp;    const val CARDS = &quot;cards&quot;
+&nbsp;    const val LISTS = &quot;lists&quot;
+&nbsp;    const val DIALOGS = &quot;dialogs&quot;
+&nbsp;    const val NAVIGATION = &quot;navigation&quot;
+&nbsp;    const val BOTTOM_SHEETS = &quot;bottomsheets&quot;
+&nbsp;    const val APP_BARS = &quot;appbars&quot;
+&nbsp;    const val SELECTION_CONTROLS = &quot;selectioncontrols&quot;
+&nbsp;    const val ICONS = &quot;icons&quot;
+&nbsp;    const val THEMING = &quot;theming&quot;
+&nbsp;}
+&nbsp;
+&nbsp;@RequiresApi(Build.VERSION_CODES.O)
+&nbsp;@Composable
+&nbsp;fun ShowcaseNavigation(
+&nbsp;    navController: NavHostController = rememberNavController(),
+&nbsp;    onBackClick: () -&gt; Unit
+&nbsp;) {
+&nbsp;    var selectedImageUri by remember { mutableStateOf&lt;Uri?&gt;(null) }
+&nbsp;    val imagePickerLauncher = rememberLauncherForActivityResult(
+&nbsp;        contract = ActivityResultContracts.GetContent()
+&nbsp;    ) { uri: Uri? -&gt;
+&nbsp;        selectedImageUri = uri
+&nbsp;    }
+&nbsp;
+&nbsp;    NavHost(
+&nbsp;        navController = navController,
+&nbsp;        startDestination = ShowcaseRoutes.INDEX
+&nbsp;    ) {
+&nbsp;        // --- NAVEGACIÓN DE PRODUCTOS ---
+&nbsp;        composable(ShowcaseRoutes.PRODUCTS) {
+&nbsp;            ProductsScreen(
+&nbsp;                onProductClick = { product -&gt;
+&nbsp;                    navController.navigate(&quot;detalle_producto/${product.id}&quot;)
+&nbsp;                },
+&nbsp;                onBackClick = { navController.popBackStack() }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        composable(
+&nbsp;            route = ShowcaseRoutes.DETALLE_PRODUCTO,
+&nbsp;            arguments = listOf(navArgument(&quot;productId&quot;) { type = NavType.StringType })
+&nbsp;        ) { backStackEntry -&gt;
+&nbsp;            val productId = backStackEntry.arguments?.getString(&quot;productId&quot;)
+&nbsp;            if (productId != null) {
+&nbsp;                DetalleProductoScreen(
+&nbsp;                    productId = productId,
+&nbsp;                    onBackClick = { navController.popBackStack() }
+&nbsp;                )
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        // --- NAVEGACIÓN DE VETERINARIOS (CORREGIDA PARA FIREBASE) ---
+&nbsp;        composable(route = ShowcaseRoutes.VETERINARIOS) {
+&nbsp;            VeterinarioScreen(
+&nbsp;                onBackClick = { navController.popBackStack() },
+&nbsp;                // Aquí vetId ya es String, así que esto funciona bien
+&nbsp;                onVetClick = { vetId -&gt;
+&nbsp;                    navController.navigate(&quot;veterinarios/$vetId&quot;)
+&nbsp;                }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        composable(
+&nbsp;            route = ShowcaseRoutes.VETERINARIO_DETALLE,
+&nbsp;            // CORRECCIÓN IMPORTANTE: Cambiamos IntType por StringType
+&nbsp;            arguments = listOf(navArgument(&quot;vetId&quot;) { type = NavType.StringType })
+&nbsp;        ) { backStackEntry -&gt;
+&nbsp;            // CORRECCIÓN IMPORTANTE: Obtenemos getString en lugar de getInt
+&nbsp;            val vetId = backStackEntry.arguments?.getString(&quot;vetId&quot;)
+&nbsp;
+&nbsp;            if (vetId != null) {
+&nbsp;                VeterinarioDetalleScreen(
+&nbsp;                    vetId = vetId,
+&nbsp;                    onBackClick = { navController.popBackStack() }
+&nbsp;                )
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        // --- RESTO DE PANTALLAS ---
+&nbsp;
+&nbsp;        composable(ShowcaseRoutes.INDEX) {
+&nbsp;            IndexScreen(
+&nbsp;                onLoginClick = { navController.navigate(ShowcaseRoutes.LOGIN) }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        composable(ShowcaseRoutes.LOGIN) {
+&nbsp;            LoginScreen(
+&nbsp;                onBackClick = { navController.popBackStack() },
+&nbsp;                onRegisterClick = {
+&nbsp;                    navController.navigate(ShowcaseRoutes.INICIO) {
+&nbsp;                        popUpTo(ShowcaseRoutes.LOGIN) { inclusive = true }
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        composable(ShowcaseRoutes.INICIO) {
+&nbsp;            InicioScreen(
+&nbsp;                onLoginClick = { navController.navigate(ShowcaseRoutes.LOGIN) },
+&nbsp;                onReviewsClick = { navController.navigate(ShowcaseRoutes.ADD_REVIEW) },
+&nbsp;                onVetsClick = { navController.navigate(ShowcaseRoutes.VETERINARIOS) },
+&nbsp;                onProductsClick = { navController.navigate(ShowcaseRoutes.PRODUCTS) }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        composable(ShowcaseRoutes.PROFILE) {
+&nbsp;            ProfileScreen(
+&nbsp;                user = mockUserForNav,
+&nbsp;                pet = mockPetForNav,
+&nbsp;                onLogoutClick = {
+&nbsp;                    navController.navigate(ShowcaseRoutes.LOGIN) {
+&nbsp;                        popUpTo(navController.graph.startDestinationId) { inclusive = true }
+&nbsp;                    }
+&nbsp;                },
+&nbsp;                onEditProfileClick = { navController.navigate(ShowcaseRoutes.EDIT_PROFILE) }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        composable(ShowcaseRoutes.ADD_REVIEW) {
+&nbsp;            AddReviewScreen(
+&nbsp;                onSubmitReview = { _, _, _, _, _ -&gt; },
+&nbsp;                onCancel = { navController.popBackStack() },
+&nbsp;                onLogoutClick = { },
+&nbsp;                onOpenDrawer = { },
+&nbsp;                onSelectFile = { imagePickerLauncher.launch(&quot;image/*&quot;) }
+&nbsp;            )
+&nbsp;        }
+&nbsp;
+&nbsp;        composable(ShowcaseRoutes.VIEW_REVIEW){
+&nbsp;            VerResenasScreen()
+&nbsp;        }
+&nbsp;
+&nbsp;        composable(ShowcaseRoutes.EDIT_PROFILE) { }
+&nbsp;        composable(ShowcaseRoutes.MAIN) { MainScreen(onCategoryClick = { route -&gt; navController.navigate(route) }) }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-09 10:33</div>
+</div>
+</body>
+</html>

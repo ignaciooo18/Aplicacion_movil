@@ -1,20 +1,23 @@
 package com.example.baseproject.data
 
-import com.example.baseproject.model.Veterinario
 import com.google.firebase.firestore.FirebaseFirestore
+import com.example.baseproject.model.Veterinario
+import kotlinx.coroutines.tasks.await
 
-class VeterinaryRepository(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
-) {
-    fun getVeterinarios(): List<Veterinario> {
+class VeterinaryRepository {
+
+    // Instancia de la base de datos
+    private val db = FirebaseFirestore.getInstance()
+
+    // Función para obtener la lista de veterinarios desde la nube
+    suspend fun getVeterinarios(): List<Veterinario> {
         return try {
-            val result = firestore.collection("veterinarios")
-                .get()
-                .result
-
-            result?.toObjects(Veterinario::class.java) ?: emptyList()
+            // "veterinarios" será el nombre de la colección en Firebase
+            val snapshot = db.collection("veterinarios").get().await()
+            // Convertimos los documentos JSON a objetos Kotlin
+            snapshot.toObjects(Veterinario::class.java)
         } catch (e: Exception) {
-            emptyList()
+            emptyList() // Si falla, devolvemos lista vacía
         }
     }
 }

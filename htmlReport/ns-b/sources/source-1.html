@@ -1,0 +1,594 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > IconsScreenKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.baseproject.ui.screens.icons</a>
+</div>
+
+<h1>Coverage Summary for Class: IconsScreenKt (com.example.baseproject.ui.screens.icons)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">IconsScreenKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/7)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">IconsScreenKt$IconsScreen$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">IconsScreenKt$IconsScreen$1$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">IconsScreenKt$IconsScreen$2</td>
+  </tr>
+  <tr>
+    <td class="name">IconsScreenKt$IconsScreenPreview$1</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/10)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.baseproject.ui.screens.icons
+&nbsp;
+&nbsp;import androidx.compose.foundation.layout.*
+&nbsp;import androidx.compose.foundation.lazy.LazyColumn
+&nbsp;import androidx.compose.foundation.lazy.grid.GridCells
+&nbsp;import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+&nbsp;import androidx.compose.foundation.lazy.grid.items
+&nbsp;import androidx.compose.material.icons.Icons
+&nbsp;import androidx.compose.material.icons.filled.*
+&nbsp;import androidx.compose.material3.*
+&nbsp;import androidx.compose.runtime.*
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.tooling.preview.Preview
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import com.example.baseproject.ui.screens.buttons.ComponentSection
+&nbsp;import com.example.baseproject.ui.theme.BaseProjectTheme
+&nbsp;
+&nbsp;/**
+&nbsp; * Pantalla que muestra íconos, badges y avatares.
+&nbsp; */
+&nbsp;@OptIn(ExperimentalMaterial3Api::class)
+&nbsp;@Composable
+&nbsp;fun IconsScreen(
+&nbsp;    onBackClick: () -&gt; Unit
+<b class="nc">&nbsp;) {</b>
+<b class="nc">&nbsp;    Scaffold(</b>
+<b class="nc">&nbsp;        topBar = {</b>
+<b class="nc">&nbsp;            TopAppBar(</b>
+&nbsp;                title = { Text(&quot;Icons &amp; Badges&quot;) },
+<b class="nc">&nbsp;                navigationIcon = {</b>
+<b class="nc">&nbsp;                    IconButton(onClick = onBackClick) {</b>
+&nbsp;                        Icon(Icons.Default.ArrowBack, contentDescription = &quot;Volver&quot;)
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            )
+&nbsp;        }
+&nbsp;    ) { paddingValues -&gt;
+&nbsp;        LazyColumn(
+&nbsp;            modifier = Modifier
+&nbsp;                .fillMaxSize()
+&nbsp;                .padding(paddingValues),
+&nbsp;            contentPadding = PaddingValues(16.dp),
+&nbsp;            verticalArrangement = Arrangement.spacedBy(24.dp)
+&nbsp;        ) {
+&nbsp;            // Íconos básicos
+&nbsp;            item {
+&nbsp;                ComponentSection(title = &quot;Íconos Básicos&quot;) {
+&nbsp;                    Row(
+&nbsp;                        modifier = Modifier.fillMaxWidth(),
+&nbsp;                        horizontalArrangement = Arrangement.SpaceEvenly,
+&nbsp;                        verticalAlignment = Alignment.CenterVertically
+&nbsp;                    ) {
+&nbsp;                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                            Icon(Icons.Default.Home, contentDescription = &quot;Home&quot;)
+&nbsp;                            Text(&quot;Default&quot;, style = MaterialTheme.typography.labelSmall)
+&nbsp;                        }
+&nbsp;
+&nbsp;                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                            Icon(
+&nbsp;                                Icons.Default.Star,
+&nbsp;                                contentDescription = &quot;Star&quot;,
+&nbsp;                                tint = MaterialTheme.colorScheme.primary
+&nbsp;                            )
+&nbsp;                            Text(&quot;Primary&quot;, style = MaterialTheme.typography.labelSmall)
+&nbsp;                        }
+&nbsp;
+&nbsp;                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                            Icon(
+&nbsp;                                Icons.Default.Favorite,
+&nbsp;                                contentDescription = &quot;Favorite&quot;,
+&nbsp;                                tint = MaterialTheme.colorScheme.error
+&nbsp;                            )
+&nbsp;                            Text(&quot;Error&quot;, style = MaterialTheme.typography.labelSmall)
+&nbsp;                        }
+&nbsp;
+&nbsp;                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                            Icon(
+&nbsp;                                Icons.Default.CheckCircle,
+&nbsp;                                contentDescription = &quot;Check&quot;,
+&nbsp;                                modifier = Modifier.size(32.dp),
+&nbsp;                                tint = MaterialTheme.colorScheme.tertiary
+&nbsp;                            )
+&nbsp;                            Text(&quot;Large&quot;, style = MaterialTheme.typography.labelSmall)
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+&nbsp;            // Galería de íconos comunes
+&nbsp;            item {
+&nbsp;                ComponentSection(title = &quot;Íconos Comunes&quot;) {
+&nbsp;                    val commonIcons = listOf(
+&nbsp;                        Icons.Default.Home to &quot;Home&quot;,
+&nbsp;                        Icons.Default.Person to &quot;Person&quot;,
+&nbsp;                        Icons.Default.Settings to &quot;Settings&quot;,
+&nbsp;                        Icons.Default.Search to &quot;Search&quot;,
+&nbsp;                        Icons.Default.Notifications to &quot;Notifications&quot;,
+&nbsp;                        Icons.Default.Email to &quot;Email&quot;,
+&nbsp;                        Icons.Default.Phone to &quot;Phone&quot;,
+&nbsp;                        Icons.Default.Edit to &quot;Edit&quot;,
+&nbsp;                        Icons.Default.Delete to &quot;Delete&quot;,
+&nbsp;                        Icons.Default.Share to &quot;Share&quot;,
+&nbsp;                        Icons.Default.Add to &quot;Add&quot;,
+&nbsp;                        Icons.Default.Check to &quot;Check&quot;,
+&nbsp;                        Icons.Default.Close to &quot;Close&quot;,
+&nbsp;                        Icons.Default.Menu to &quot;Menu&quot;,
+&nbsp;                        Icons.Default.MoreVert to &quot;More&quot;,
+&nbsp;                        Icons.Default.Favorite to &quot;Favorite&quot;
+&nbsp;                    )
+&nbsp;
+&nbsp;                    LazyVerticalGrid(
+&nbsp;                        columns = GridCells.Fixed(4),
+&nbsp;                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+&nbsp;                        verticalArrangement = Arrangement.spacedBy(12.dp),
+&nbsp;                        modifier = Modifier.height(300.dp)
+&nbsp;                    ) {
+&nbsp;                        items(commonIcons) { (icon, name) -&gt;
+&nbsp;                            Column(
+&nbsp;                                horizontalAlignment = Alignment.CenterHorizontally,
+&nbsp;                                verticalArrangement = Arrangement.Center
+&nbsp;                            ) {
+&nbsp;                                Icon(
+&nbsp;                                    icon,
+&nbsp;                                    contentDescription = name,
+&nbsp;                                    modifier = Modifier.size(32.dp),
+&nbsp;                                    tint = MaterialTheme.colorScheme.primary
+&nbsp;                                )
+&nbsp;                                Spacer(modifier = Modifier.height(4.dp))
+&nbsp;                                Text(
+&nbsp;                                    name,
+&nbsp;                                    style = MaterialTheme.typography.labelSmall,
+&nbsp;                                    maxLines = 1
+&nbsp;                                )
+&nbsp;                            }
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+&nbsp;            // Badges
+&nbsp;            item {
+&nbsp;                ComponentSection(title = &quot;Badges&quot;) {
+&nbsp;                    Row(
+&nbsp;                        modifier = Modifier.fillMaxWidth(),
+&nbsp;                        horizontalArrangement = Arrangement.SpaceEvenly,
+&nbsp;                        verticalAlignment = Alignment.CenterVertically
+&nbsp;                    ) {
+&nbsp;                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                            BadgedBox(badge = { Badge() }) {
+&nbsp;                                Icon(
+&nbsp;                                    Icons.Default.Notifications,
+&nbsp;                                    contentDescription = &quot;Notificaciones&quot;,
+&nbsp;                                    modifier = Modifier.size(32.dp)
+&nbsp;                                )
+&nbsp;                            }
+&nbsp;                            Text(&quot;Badge&quot;, style = MaterialTheme.typography.labelSmall)
+&nbsp;                        }
+&nbsp;
+&nbsp;                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                            BadgedBox(
+&nbsp;                                badge = {
+&nbsp;                                    Badge { Text(&quot;5&quot;) }
+&nbsp;                                }
+&nbsp;                            ) {
+&nbsp;                                Icon(
+&nbsp;                                    Icons.Default.Email,
+&nbsp;                                    contentDescription = &quot;Mensajes&quot;,
+&nbsp;                                    modifier = Modifier.size(32.dp)
+&nbsp;                                )
+&nbsp;                            }
+&nbsp;                            Text(&quot;Con número&quot;, style = MaterialTheme.typography.labelSmall)
+&nbsp;                        }
+&nbsp;
+&nbsp;                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                            BadgedBox(
+&nbsp;                                badge = {
+&nbsp;                                    Badge { Text(&quot;99+&quot;) }
+&nbsp;                                }
+&nbsp;                            ) {
+&nbsp;                                Icon(
+&nbsp;                                    Icons.Default.ShoppingCart,
+&nbsp;                                    contentDescription = &quot;Carrito&quot;,
+&nbsp;                                    modifier = Modifier.size(32.dp)
+&nbsp;                                )
+&nbsp;                            }
+&nbsp;                            Text(&quot;99+&quot;, style = MaterialTheme.typography.labelSmall)
+&nbsp;                        }
+&nbsp;
+&nbsp;                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                            BadgedBox(
+&nbsp;                                badge = {
+&nbsp;                                    Badge(
+&nbsp;                                        containerColor = MaterialTheme.colorScheme.error
+&nbsp;                                    ) {
+&nbsp;                                        Text(&quot;New&quot;)
+&nbsp;                                    }
+&nbsp;                                }
+&nbsp;                            ) {
+&nbsp;                                Icon(
+&nbsp;                                    Icons.Default.NewReleases,
+&nbsp;                                    contentDescription = &quot;Nuevo&quot;,
+&nbsp;                                    modifier = Modifier.size(32.dp)
+&nbsp;                                )
+&nbsp;                            }
+&nbsp;                            Text(&quot;Custom&quot;, style = MaterialTheme.typography.labelSmall)
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+&nbsp;            // Avatares
+&nbsp;            item {
+&nbsp;                ComponentSection(title = &quot;Avatares&quot;) {
+&nbsp;                    Row(
+&nbsp;                        modifier = Modifier.fillMaxWidth(),
+&nbsp;                        horizontalArrangement = Arrangement.SpaceEvenly,
+&nbsp;                        verticalAlignment = Alignment.CenterVertically
+&nbsp;                    ) {
+&nbsp;                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                            Surface(
+&nbsp;                                modifier = Modifier.size(48.dp),
+&nbsp;                                shape = MaterialTheme.shapes.extraLarge,
+&nbsp;                                color = MaterialTheme.colorScheme.primaryContainer
+&nbsp;                            ) {
+&nbsp;                                Box(contentAlignment = Alignment.Center) {
+&nbsp;                                    Icon(
+&nbsp;                                        Icons.Default.Person,
+&nbsp;                                        contentDescription = null,
+&nbsp;                                        modifier = Modifier.size(28.dp)
+&nbsp;                                    )
+&nbsp;                                }
+&nbsp;                            }
+&nbsp;                            Text(&quot;Small&quot;, style = MaterialTheme.typography.labelSmall)
+&nbsp;                        }
+&nbsp;
+&nbsp;                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                            Surface(
+&nbsp;                                modifier = Modifier.size(64.dp),
+&nbsp;                                shape = MaterialTheme.shapes.extraLarge,
+&nbsp;                                color = MaterialTheme.colorScheme.secondaryContainer
+&nbsp;                            ) {
+&nbsp;                                Box(contentAlignment = Alignment.Center) {
+&nbsp;                                    Text(
+&nbsp;                                        &quot;JD&quot;,
+&nbsp;                                        style = MaterialTheme.typography.titleLarge
+&nbsp;                                    )
+&nbsp;                                }
+&nbsp;                            }
+&nbsp;                            Text(&quot;Medium&quot;, style = MaterialTheme.typography.labelSmall)
+&nbsp;                        }
+&nbsp;
+&nbsp;                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+&nbsp;                            Surface(
+&nbsp;                                modifier = Modifier.size(80.dp),
+&nbsp;                                shape = MaterialTheme.shapes.extraLarge,
+&nbsp;                                color = MaterialTheme.colorScheme.tertiaryContainer
+&nbsp;                            ) {
+&nbsp;                                Box(contentAlignment = Alignment.Center) {
+&nbsp;                                    Icon(
+&nbsp;                                        Icons.Default.Person,
+&nbsp;                                        contentDescription = null,
+&nbsp;                                        modifier = Modifier.size(48.dp)
+&nbsp;                                    )
+&nbsp;                                }
+&nbsp;                            }
+&nbsp;                            Text(&quot;Large&quot;, style = MaterialTheme.typography.labelSmall)
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+&nbsp;            // Avatar con badge
+&nbsp;            item {
+&nbsp;                ComponentSection(title = &quot;Avatares con Badge&quot;) {
+&nbsp;                    Row(
+&nbsp;                        modifier = Modifier.fillMaxWidth(),
+&nbsp;                        horizontalArrangement = Arrangement.SpaceEvenly,
+&nbsp;                        verticalAlignment = Alignment.CenterVertically
+&nbsp;                    ) {
+&nbsp;                        BadgedBox(
+&nbsp;                            badge = {
+&nbsp;                                Badge(
+&nbsp;                                    containerColor = MaterialTheme.colorScheme.error
+&nbsp;                                )
+&nbsp;                            }
+&nbsp;                        ) {
+&nbsp;                            Surface(
+&nbsp;                                modifier = Modifier.size(56.dp),
+&nbsp;                                shape = MaterialTheme.shapes.extraLarge,
+&nbsp;                                color = MaterialTheme.colorScheme.primaryContainer
+&nbsp;                            ) {
+&nbsp;                                Box(contentAlignment = Alignment.Center) {
+&nbsp;                                    Icon(
+&nbsp;                                        Icons.Default.Person,
+&nbsp;                                        contentDescription = null,
+&nbsp;                                        modifier = Modifier.size(32.dp)
+&nbsp;                                    )
+&nbsp;                                }
+&nbsp;                            }
+&nbsp;                        }
+&nbsp;
+&nbsp;                        BadgedBox(
+&nbsp;                            badge = {
+&nbsp;                                Badge { Text(&quot;3&quot;) }
+&nbsp;                            }
+&nbsp;                        ) {
+&nbsp;                            Surface(
+&nbsp;                                modifier = Modifier.size(56.dp),
+&nbsp;                                shape = MaterialTheme.shapes.extraLarge,
+&nbsp;                                color = MaterialTheme.colorScheme.secondaryContainer
+&nbsp;                            ) {
+&nbsp;                                Box(contentAlignment = Alignment.Center) {
+&nbsp;                                    Text(
+&nbsp;                                        &quot;AB&quot;,
+&nbsp;                                        style = MaterialTheme.typography.titleMedium
+&nbsp;                                    )
+&nbsp;                                }
+&nbsp;                            }
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+&nbsp;            // Chips con íconos
+&nbsp;            item {
+&nbsp;                ComponentSection(title = &quot;Chips con Íconos&quot;) {
+&nbsp;                    Row(
+&nbsp;                        modifier = Modifier.fillMaxWidth(),
+&nbsp;                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+&nbsp;                        verticalAlignment = Alignment.CenterVertically
+&nbsp;                    ) {
+&nbsp;                        AssistChip(
+&nbsp;                            onClick = {},
+&nbsp;                            label = { Text(&quot;Assist&quot;) },
+&nbsp;                            leadingIcon = {
+&nbsp;                                Icon(
+&nbsp;                                    Icons.Default.Add,
+&nbsp;                                    contentDescription = null,
+&nbsp;                                    modifier = Modifier.size(18.dp)
+&nbsp;                                )
+&nbsp;                            }
+&nbsp;                        )
+&nbsp;
+&nbsp;                        FilterChip(
+&nbsp;                            selected = false,
+&nbsp;                            onClick = {},
+&nbsp;                            label = { Text(&quot;Filter&quot;) },
+&nbsp;                            leadingIcon = {
+&nbsp;                                Icon(
+&nbsp;                                    Icons.Default.Check,
+&nbsp;                                    contentDescription = null,
+&nbsp;                                    modifier = Modifier.size(18.dp)
+&nbsp;                                )
+&nbsp;                            }
+&nbsp;                        )
+&nbsp;                    }
+&nbsp;
+&nbsp;                    Row(
+&nbsp;                        modifier = Modifier.fillMaxWidth(),
+&nbsp;                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+&nbsp;                        verticalAlignment = Alignment.CenterVertically
+&nbsp;                    ) {
+&nbsp;                        InputChip(
+&nbsp;                            selected = false,
+&nbsp;                            onClick = {},
+&nbsp;                            label = { Text(&quot;Input&quot;) },
+&nbsp;                            leadingIcon = {
+&nbsp;                                Icon(
+&nbsp;                                    Icons.Default.Person,
+&nbsp;                                    contentDescription = null,
+&nbsp;                                    modifier = Modifier.size(18.dp)
+&nbsp;                                )
+&nbsp;                            }
+&nbsp;                        )
+&nbsp;
+&nbsp;                        SuggestionChip(
+&nbsp;                            onClick = {},
+&nbsp;                            label = { Text(&quot;Suggestion&quot;) }
+&nbsp;                        )
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+&nbsp;            item {
+&nbsp;                Card(
+&nbsp;                    colors = CardDefaults.cardColors(
+&nbsp;                        containerColor = MaterialTheme.colorScheme.secondaryContainer
+&nbsp;                    )
+&nbsp;                ) {
+&nbsp;                    Column(
+&nbsp;                        modifier = Modifier.padding(16.dp),
+&nbsp;                        verticalArrangement = Arrangement.spacedBy(8.dp)
+&nbsp;                    ) {
+&nbsp;                        Text(
+&nbsp;                            &quot;Material Icons&quot;,
+&nbsp;                            style = MaterialTheme.typography.titleMedium
+&nbsp;                        )
+&nbsp;                        Text(
+&nbsp;                            &quot;Material Design incluye más de 2,000 íconos oficiales. &quot; +
+&nbsp;                                    &quot;Están disponibles en cinco estilos: Filled, Outlined, Rounded, &quot; +
+&nbsp;                                    &quot;Sharp, y Two-tone.\n\n&quot; +
+&nbsp;                                    &quot;En Compose usamos Icons.Default (Filled) por defecto.&quot;,
+&nbsp;                            style = MaterialTheme.typography.bodySmall
+&nbsp;                        )
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+&nbsp;
+&nbsp;@Preview(showBackground = true)
+&nbsp;@Composable
+<b class="nc">&nbsp;fun IconsScreenPreview() {</b>
+<b class="nc">&nbsp;    BaseProjectTheme {</b>
+&nbsp;        IconsScreen(onBackClick = {})
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-09 10:33</div>
+</div>
+</body>
+</html>

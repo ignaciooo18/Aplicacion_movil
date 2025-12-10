@@ -1,0 +1,261 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PriceCalculator</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.baseproject.utils</a>
+</div>
+
+<h1>Coverage Summary for Class: PriceCalculator (com.example.baseproject.utils)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PriceCalculator</td>
+<td class="coverageStat">
+  <span class="percent">
+    94.1%
+  </span>
+  <span class="absValue">
+    (16/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    81.5%
+  </span>
+  <span class="absValue">
+    (44/54)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    98%
+  </span>
+  <span class="absValue">
+    (50/51)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PriceCalculator$ordenarPorPrecioAscendente$$inlined$sortedBy$1</td>
+  </tr>
+  <tr>
+    <td class="name">PriceCalculator$ordenarPorPrecioDescendente$$inlined$sortedByDescending$1</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    94.1%
+  </span>
+  <span class="absValue">
+    (16/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    81.5%
+  </span>
+  <span class="absValue">
+    (44/54)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    98%
+  </span>
+  <span class="absValue">
+    (50/51)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.baseproject.utils
+&nbsp;
+&nbsp;import com.example.baseproject.model.StorePrice
+&nbsp;import java.text.DecimalFormat
+&nbsp;import java.text.DecimalFormatSymbols
+&nbsp;
+<b class="fc">&nbsp;object PriceCalculator {</b>
+&nbsp;
+&nbsp;    fun parsePrecio(precio: String): Double? {
+<b class="fc">&nbsp;        return try {</b>
+<b class="fc">&nbsp;            val limpio = precio</b>
+<b class="fc">&nbsp;                .replace(&quot;$&quot;, &quot;&quot;)</b>
+<b class="fc">&nbsp;                .replace(&quot;.&quot;, &quot;&quot;)</b>
+<b class="fc">&nbsp;                .replace(&quot;,&quot;, &quot;.&quot;)</b>
+<b class="fc">&nbsp;                .trim()</b>
+<b class="fc">&nbsp;            limpio.toDoubleOrNull()</b>
+&nbsp;        } catch (e: Exception) {
+<b class="fc">&nbsp;            null</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun formatPrecio(precio: Double): String {
+<b class="fc">&nbsp;        val symbols = DecimalFormatSymbols().apply {</b>
+<b class="fc">&nbsp;            groupingSeparator = &#39;.&#39;</b>
+<b class="fc">&nbsp;            decimalSeparator = &#39;,&#39;</b>
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+<b class="fc">&nbsp;        val formatter = DecimalFormat(&quot;#,###&quot;, symbols)</b>
+&nbsp;
+<b class="fc">&nbsp;        return &quot;$&quot; + formatter.format(precio)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    fun encontrarPrecioMinimo(precios: List&lt;StorePrice&gt;): StorePrice? {
+<b class="fc">&nbsp;        if (precios.isEmpty()) return null</b>
+&nbsp;
+<b class="fc">&nbsp;        return precios.minByOrNull {</b>
+<b class="fc">&nbsp;            parsePrecio(it.precio) ?: Double.MAX_VALUE</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun encontrarPrecioMaximo(precios: List&lt;StorePrice&gt;): StorePrice? {
+<b class="fc">&nbsp;        if (precios.isEmpty()) return null</b>
+&nbsp;
+<b class="fc">&nbsp;        return precios.maxByOrNull {</b>
+<b class="pc">&nbsp;            parsePrecio(it.precio) ?: Double.MIN_VALUE</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun calcularPrecioPromedio(precios: List&lt;StorePrice&gt;): Double? {
+<b class="fc">&nbsp;        if (precios.isEmpty()) return null</b>
+&nbsp;
+<b class="fc">&nbsp;        val preciosValidos = precios.mapNotNull { parsePrecio(it.precio) }</b>
+<b class="pc">&nbsp;        if (preciosValidos.isEmpty()) return null</b>
+&nbsp;
+<b class="fc">&nbsp;        return preciosValidos.average()</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun calcularAhorro(precios: List&lt;StorePrice&gt;): Double? {
+<b class="fc">&nbsp;        val minimo = encontrarPrecioMinimo(precios)?.let { parsePrecio(it.precio) }</b>
+<b class="fc">&nbsp;        val maximo = encontrarPrecioMaximo(precios)?.let { parsePrecio(it.precio) }</b>
+&nbsp;
+<b class="pc">&nbsp;        return if (minimo != null &amp;&amp; maximo != null) {</b>
+<b class="fc">&nbsp;            maximo - minimo</b>
+<b class="fc">&nbsp;        } else null</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun calcularPorcentajeAhorro(precioOriginal: Double, precioDescuento: Double): Double {
+<b class="fc">&nbsp;        if (precioOriginal &lt;= 0) return 0.0</b>
+<b class="fc">&nbsp;        return ((precioOriginal - precioDescuento) / precioOriginal) * 100</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun aplicarDescuento(precio: Double, porcentajeDescuento: Double): Double {
+<b class="fc">&nbsp;        if (porcentajeDescuento &lt; 0 || porcentajeDescuento &gt; 100) return precio</b>
+<b class="fc">&nbsp;        return precio * (1 - porcentajeDescuento / 100)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun calcularPrecioConIVA(precio: Double, iva: Double = 19.0): Double {
+<b class="fc">&nbsp;        if (precio &lt; 0 || iva &lt; 0) return precio</b>
+<b class="fc">&nbsp;        return precio * (1 + iva / 100)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun ordenarPorPrecioAscendente(precios: List&lt;StorePrice&gt;): List&lt;StorePrice&gt; {
+<b class="pc">&nbsp;        return precios.sortedBy { parsePrecio(it.precio) ?: Double.MAX_VALUE }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun ordenarPorPrecioDescendente(precios: List&lt;StorePrice&gt;): List&lt;StorePrice&gt; {
+<b class="pc">&nbsp;        return precios.sortedByDescending { parsePrecio(it.precio) ?: Double.MIN_VALUE }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun filtrarPorRango(
+&nbsp;        precios: List&lt;StorePrice&gt;,
+&nbsp;        minimo: Double,
+&nbsp;        maximo: Double
+&nbsp;    ): List&lt;StorePrice&gt; {
+<b class="fc">&nbsp;        return precios.filter {</b>
+<b class="fc">&nbsp;            val precio = parsePrecio(it.precio)</b>
+<b class="pc">&nbsp;            precio != null &amp;&amp; precio in minimo..maximo</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun compararPrecios(precio1: String, precio2: String): Double? {
+<b class="fc">&nbsp;        val p1 = parsePrecio(precio1)</b>
+<b class="fc">&nbsp;        val p2 = parsePrecio(precio2)</b>
+&nbsp;
+<b class="pc">&nbsp;        return if (p1 != null &amp;&amp; p2 != null) {</b>
+<b class="fc">&nbsp;            p1 - p2</b>
+<b class="fc">&nbsp;        } else null</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun calcularAhorroPorCantidad(
+&nbsp;        precioUnitario: Double,
+&nbsp;        cantidad: Int,
+<b class="nc">&nbsp;        descuentoPorVolumen: Double = 0.0</b>
+&nbsp;    ): Double {
+<b class="fc">&nbsp;        val precioTotal = precioUnitario * cantidad</b>
+<b class="fc">&nbsp;        return aplicarDescuento(precioTotal, descuentoPorVolumen)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun estaDentroDelPresupuesto(precio: String, presupuesto: Double): Boolean {
+<b class="fc">&nbsp;        val precioNumerico = parsePrecio(precio) ?: return false</b>
+<b class="fc">&nbsp;        return precioNumerico &lt;= presupuesto</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-09 10:33</div>
+</div>
+</body>
+</html>

@@ -1,18 +1,18 @@
 package com.example.baseproject.data
 
-import com.example.baseproject.model.Producto
 import com.google.firebase.firestore.FirebaseFirestore
+import com.example.baseproject.model.Producto
+import kotlinx.coroutines.tasks.await
 
-class ProductRepository(mockFirestore: FirebaseFirestore) {
+class ProductRepository {
+    private val db = FirebaseFirestore.getInstance()
 
-    private val firestore = FirebaseFirestore.getInstance()
-    private val collection = firestore.collection("productos")
-
-    fun getProductos(): List<Producto> {
+    suspend fun getProductos(): List<Producto> {
         return try {
-            val task = collection.get()
-            val snapshot = task.result
-            snapshot?.toObjects(Producto::class.java) ?: emptyList()
+            // Buscamos la colección "productos"
+            val snapshot = db.collection("productos").get().await()
+            // Convertimos los documentos a objetos Kotlin
+            snapshot.toObjects(Producto::class.java)
         } catch (e: Exception) {
             emptyList()
         }

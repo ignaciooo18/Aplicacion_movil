@@ -1,0 +1,290 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > StringExtensionsKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.baseproject.utils</a>
+</div>
+
+<h1>Coverage Summary for Class: StringExtensionsKt (com.example.baseproject.utils)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">StringExtensionsKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (27/27)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    92.9%
+  </span>
+  <span class="absValue">
+    (26/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (45/45)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">StringExtensionsKt$toTitleCase$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (28/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    93.8%
+  </span>
+  <span class="absValue">
+    (30/32)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (46/46)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.baseproject.utils
+&nbsp;
+&nbsp;
+&nbsp;fun String.toTitleCase(): String {
+<b class="fc">&nbsp;    return this.split(&quot; &quot;).joinToString(&quot; &quot;) { word -&gt;</b>
+<b class="fc">&nbsp;        word.replaceFirstChar { it.uppercase() }</b>
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;fun String.removeSpaces(): String {
+<b class="fc">&nbsp;    return this.replace(&quot; &quot;, &quot;&quot;)</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.isOnlyLetters(): Boolean {
+<b class="fc">&nbsp;    return this.all { it.isLetter() }</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.isOnlyDigits(): Boolean {
+<b class="fc">&nbsp;    return this.all { it.isDigit() }</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.isValidEmail(): Boolean {
+<b class="fc">&nbsp;    val emailRegex = &quot;^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;.toRegex()</b>
+<b class="fc">&nbsp;    return this.matches(emailRegex)</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.isValidChileanPhone(): Boolean {
+&nbsp;    // Formato: +56912345678 o 912345678
+<b class="fc">&nbsp;    val phoneRegex = &quot;^(\\+56)?[9][0-9]{8}$&quot;.toRegex()</b>
+<b class="fc">&nbsp;    return this.matches(phoneRegex)</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.truncate(maxLength: Int): String {
+<b class="fc">&nbsp;    return if (this.length &lt;= maxLength) this</b>
+<b class="fc">&nbsp;    else &quot;${this.take(maxLength)}...&quot;</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.wordCount(): Int {
+<b class="fc">&nbsp;    return this.trim().split(&quot;\\s+&quot;.toRegex()).count { it.isNotEmpty() }</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.reverseString(): String {
+<b class="fc">&nbsp;    return this.reversed()</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.isPalindrome(): Boolean {
+<b class="fc">&nbsp;    val cleaned = this.replace(&quot;\\s&quot;.toRegex(), &quot;&quot;).lowercase()</b>
+<b class="fc">&nbsp;    return cleaned == cleaned.reversed()</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.toSnakeCase(): String {
+<b class="fc">&nbsp;    return this.replace(&quot; &quot;, &quot;_&quot;).lowercase()</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.toKebabCase(): String {
+<b class="fc">&nbsp;    return this.replace(&quot; &quot;, &quot;-&quot;).lowercase()</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.removeAccents(): String {
+<b class="fc">&nbsp;    val accents = mapOf(</b>
+<b class="fc">&nbsp;        &#39;á&#39; to &#39;a&#39;, &#39;é&#39; to &#39;e&#39;, &#39;í&#39; to &#39;i&#39;, &#39;ó&#39; to &#39;o&#39;, &#39;ú&#39; to &#39;u&#39;,</b>
+<b class="fc">&nbsp;        &#39;Á&#39; to &#39;A&#39;, &#39;É&#39; to &#39;E&#39;, &#39;Í&#39; to &#39;I&#39;, &#39;Ó&#39; to &#39;O&#39;, &#39;Ú&#39; to &#39;U&#39;,</b>
+<b class="fc">&nbsp;        &#39;ñ&#39; to &#39;n&#39;, &#39;Ñ&#39; to &#39;N&#39;</b>
+&nbsp;    )
+<b class="fc">&nbsp;    return this.map { accents[it] ?: it }.joinToString(&quot;&quot;)</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.containsProfanity(profanityList: List&lt;String&gt; = emptyList()): Boolean {
+<b class="fc">&nbsp;    val lower = this.lowercase()</b>
+<b class="fc">&nbsp;    return profanityList.any { lower.contains(it.lowercase()) }</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.extractNumbers(): String {
+<b class="fc">&nbsp;    return this.filter { it.isDigit() }</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.extractLetters(): String {
+<b class="fc">&nbsp;    return this.filter { it.isLetter() }</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.countVowels(): Int {
+<b class="fc">&nbsp;    val vowels = &quot;aeiouáéíóúAEIOUÁÉÍÓÚ&quot;</b>
+<b class="fc">&nbsp;    return this.count { it in vowels }</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.countConsonants(): Int {
+<b class="fc">&nbsp;    val vowels = &quot;aeiouáéíóúAEIOUÁÉÍÓÚ&quot;</b>
+<b class="pc">&nbsp;    return this.count { it.isLetter() &amp;&amp; it !in vowels }</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.hasMinLength(min: Int): Boolean {
+<b class="fc">&nbsp;    return this.length &gt;= min</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.hasMaxLength(max: Int): Boolean {
+<b class="fc">&nbsp;    return this.length &lt;= max</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.hasLengthInRange(min: Int, max: Int): Boolean {
+<b class="pc">&nbsp;    return this.length in min..max</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.toIntSafe(): Int? {
+<b class="fc">&nbsp;    return this.toIntOrNull()</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.toDoubleSafe(): Double? {
+<b class="fc">&nbsp;    return this.toDoubleOrNull()</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.repeatString(times: Int): String {
+<b class="fc">&nbsp;    return this.repeat(times)</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.startsWithVowel(): Boolean {
+<b class="fc">&nbsp;    if (this.isEmpty()) return false</b>
+<b class="fc">&nbsp;    val firstChar = this.first().lowercaseChar()</b>
+<b class="fc">&nbsp;    return firstChar in &quot;aeiouáéíóú&quot;</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.endsWithVowel(): Boolean {
+<b class="fc">&nbsp;    if (this.isEmpty()) return false</b>
+<b class="fc">&nbsp;    val lastChar = this.last().lowercaseChar()</b>
+<b class="fc">&nbsp;    return lastChar in &quot;aeiouáéíóú&quot;</b>
+&nbsp;}
+&nbsp;
+&nbsp;fun String.center(width: Int): String {
+<b class="fc">&nbsp;    if (this.length &gt;= width) return this</b>
+<b class="fc">&nbsp;    val leftPadding = (width - this.length) / 2</b>
+<b class="fc">&nbsp;    val rightPadding = width - this.length - leftPadding</b>
+<b class="fc">&nbsp;    return &quot; &quot;.repeat(leftPadding) + this + &quot; &quot;.repeat(rightPadding)</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-09 10:33</div>
+</div>
+</body>
+</html>

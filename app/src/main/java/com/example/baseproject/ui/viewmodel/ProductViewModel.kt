@@ -6,25 +6,22 @@ import com.example.baseproject.data.ProductRepository
 import com.example.baseproject.model.Producto
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-open class ProductViewModel(public val repository: ProductRepository) : ViewModel() {
+class ProductViewModel : ViewModel() {
+    private val repository = ProductRepository()
 
-    public val _productos = MutableStateFlow<List<Producto>>(emptyList())
-    val productos: StateFlow<List<Producto>> = _productos.asStateFlow()
+    // Estado observable de la lista de productos
+    private val _productos = MutableStateFlow<List<Producto>>(emptyList())
+    val productos: StateFlow<List<Producto>> = _productos
 
     init {
         cargarProductos()
     }
 
-    fun cargarProductos() {
+    private fun cargarProductos() {
         viewModelScope.launch {
-            try {
-                _productos.value = repository.getProductos()
-            } catch (e: Exception) {
-                _productos.value = emptyList()
-            }
+            _productos.value = repository.getProductos()
         }
     }
 }

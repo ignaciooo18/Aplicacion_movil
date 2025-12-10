@@ -1,0 +1,205 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ShowcaseCategoryKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.baseproject.ui.screens</a>
+</div>
+
+<h1>Coverage Summary for Class: ShowcaseCategoryKt (com.example.baseproject.ui.screens)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ShowcaseCategoryKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/61)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.baseproject.ui.screens
+&nbsp;
+&nbsp;import androidx.compose.material.icons.Icons
+&nbsp;import androidx.compose.material.icons.filled.*
+&nbsp;import androidx.compose.ui.graphics.vector.ImageVector
+&nbsp;import com.example.baseproject.ui.navigation.ShowcaseRoutes
+&nbsp;
+&nbsp;/**
+&nbsp; * Modelo de datos que representa una categoría de componentes en el showcase.
+&nbsp; * Cada categoría agrupa un conjunto de componentes relacionados de Material Design 3.
+&nbsp; *
+&nbsp; * @property title Título de la categoría que se mostrará en la UI
+&nbsp; * @property icon Ícono representativo de la categoría
+&nbsp; * @property route Ruta de navegación para esta categoría
+&nbsp; * @property description Descripción breve de lo que contiene la categoría
+&nbsp; */
+&nbsp;data class ShowcaseCategory(
+&nbsp;    val title: String,
+&nbsp;    val icon: ImageVector,
+&nbsp;    val route: String,
+&nbsp;    val description: String
+&nbsp;)
+&nbsp;
+&nbsp;/**
+&nbsp; * Lista de todas las categorías disponibles en el showcase.
+&nbsp; * Esta lista define la estructura de navegación principal de la aplicación.
+&nbsp; */
+<b class="nc">&nbsp;val showcaseCategories = listOf(</b>
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;Index&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.Home,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.INDEX,</b>
+<b class="nc">&nbsp;        description = &quot;Diseño de página principal estilo Netflix&quot;</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;Buttons&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.TouchApp,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.BUTTONS,</b>
+<b class="nc">&nbsp;        description = &quot;Botones, FABs, IconButtons y variantes&quot;</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;Text Fields&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.Edit,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.TEXT_FIELDS,</b>
+<b class="nc">&nbsp;        description = &quot;Campos de texto y sus variantes&quot;</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;Cards&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.CreditCard,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.CARDS,</b>
+<b class="nc">&nbsp;        description = &quot;Tarjetas y contenedores&quot;</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;Lists&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.List,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.LISTS,</b>
+<b class="nc">&nbsp;        description = &quot;Listas, LazyColumn y elementos&quot;</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;Dialogs&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.Message,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.DIALOGS,</b>
+<b class="nc">&nbsp;        description = &quot;Diálogos y alertas&quot;</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;Navigation&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.Menu,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.NAVIGATION,</b>
+<b class="nc">&nbsp;        description = &quot;Drawers y navegación lateral&quot;</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;Bottom Sheets&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.SwipeUp,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.BOTTOM_SHEETS,</b>
+<b class="nc">&nbsp;        description = &quot;Snackbars y Bottom Sheets&quot;</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;App Bars&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.AppSettingsAlt,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.APP_BARS,</b>
+<b class="nc">&nbsp;        description = &quot;TopAppBar, BottomAppBar y variantes&quot;</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;Selection Controls&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.CheckBox,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.SELECTION_CONTROLS,</b>
+<b class="nc">&nbsp;        description = &quot;Switches, Sliders, Checkboxes, RadioButtons&quot;</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;Icons &amp; Badges&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.Star,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.ICONS,</b>
+<b class="nc">&nbsp;        description = &quot;Iconos, avatares y badges&quot;</b>
+&nbsp;    ),
+<b class="nc">&nbsp;    ShowcaseCategory(</b>
+<b class="nc">&nbsp;        title = &quot;Theming&quot;,</b>
+<b class="nc">&nbsp;        icon = Icons.Default.Palette,</b>
+<b class="nc">&nbsp;        route = ShowcaseRoutes.THEMING,</b>
+<b class="nc">&nbsp;        description = &quot;Typography, Colors y Shapes&quot;</b>
+&nbsp;    )
+&nbsp;)
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-09 10:33</div>
+</div>
+</body>
+</html>
